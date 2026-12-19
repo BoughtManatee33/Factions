@@ -123,7 +123,7 @@
         <div><b>Phone:</b> drag anywhere on the left to move. Tap the buttons on the right to attack, use abilities, dodge, and unleash your special. Tap a portrait to switch heroes.</div>
         <div><b>Computer:</b> WASD or arrow keys to move, J to attack, 1 / 2 / 3 for abilities, Space to dodge, Q for special, Tab to switch heroes. Mouse works on every button too.</div>
       </div>
-      <p class="small">Step 2 brings the real dark painterly sprites for the three heroes and the orcs. The demon mini-boss sprite is next.</p>
+      <p class="small">Step 2 brings the real dark painterly sprites for the three heroes, the orcs, and the demon mini-boss.</p>
       <button class="bigbtn" id="btnStart">Enter the Arena</button>
     </div>
   </div>
@@ -183,7 +183,7 @@ const AREAS=[
  {name:'Gate of Embers',w:2300,h:1450,gate:null}
 ];
 const SPRITES={};
-for(const n of['seraphine','roland','kira','orc']){SPRITES[n]={};for(const pose of['idle','run','attack']){const im=new Image();im.src='sprites/'+n+'-'+pose+'.png';SPRITES[n][pose]=im;}}
+for(const n of['seraphine','roland','kira','orc','boss']){SPRITES[n]={};for(const pose of['idle','run','attack']){const im=new Image();im.src='sprites/'+n+'-'+pose+'.png';SPRITES[n][pose]=im;}}
 function spriteReady(im){return im&&im.complete&&im.naturalWidth>0;}
 let G=null;
 function makeHero(def,i){return{def,i,x:0,y:0,vx:0,vy:0,hp:def.hp,maxhp:def.hp,face:-Math.PI/2,walk:0,attackT:0,attackDur:.24,combo:0,comboT:0,lockT:0,iframeT:0,shield:0,shieldT:0,speedBuffT:0,cds:[0,0,0],dead:false,flashT:0};}
@@ -333,7 +333,7 @@ function checkAreaClear(){
   if(left<=0){G.gateOpen=true;setObjective('Walk north through the glowing gate');showBanner('Gate Open','Walk through to the next area');SFX.gate();}
   else setObjective('Clear the courtyard — '+left+' '+(left===1?'enemy':'enemies')+' remain');
 }
-function winGame(){if(G.over)return;G.over=true;$('bossbar').style.display='none';showEnd('Victory','The demon mini-boss has fallen','Step 2 sprite pass complete for the heroes and orcs. Judge whether the characters look sick at play size, whether the poses read clearly in motion, and whether anyone still looks like shapes.');}
+function winGame(){if(G.over)return;G.over=true;$('bossbar').style.display='none';showEnd('Victory','The demon mini-boss has fallen','Step 2 sprite pass complete for the heroes, orcs, and demon mini-boss. Judge whether the characters look sick at play size, whether the poses read clearly in motion, and whether anyone still looks like shapes.');}
 function loseGame(){if(G.over)return;G.over=true;showEnd('Defeated','The arena claims another team','Step 1 is for judging feel, not pride. Play again and test whether dodging the red telegraphs and switching heroes gives you a fair way back into the fight.');}
 function showEnd(t,s,txt){$('endtitle').textContent=t;$('endsub').textContent=s;$('endtext').textContent=txt;$('endcard').style.display='flex';}
 /* ---------- update ---------- */
@@ -581,11 +581,11 @@ function drawHero(h){
   drawHpBar(h.x,h.y,h.hp/h.maxhp,'#57d977',76,128);
 }
 function drawEnemy(e){
-  if(e.type!=='boss'){
+  {
     const pose=(e.state==='windup'||e.state==='strike')?'attack':(e.state==='chase'?'run':'idle');
-    const im=SPRITES.orc[pose];
+    const im=SPRITES[e.type==='boss'?'boss':'orc'][pose];
     if(spriteReady(im)){
-      const p=shadow(e.x,e.y,e.r+14),z=p.z,size=(e.type==='brute'?214:172)*z;
+      const p=shadow(e.x,e.y,e.r+14),z=p.z,size=(e.type==='boss'?318:e.type==='brute'?214:172)*z;
       const bob=e.state==='chase'?Math.abs(Math.sin(e.walk))*6*z:0;
       ctx.save();ctx.translate(p.x,p.y+8*z-bob);
       if(Math.cos(e.face)<0)ctx.scale(-1,1);
@@ -594,7 +594,7 @@ function drawEnemy(e){
       ctx.drawImage(im,-size/2,-size,size,size);
       ctx.restore();
       if(e.stunT>0){ctx.fillStyle='#ffd977';ctx.font='bold '+(24*z)+'px Georgia';ctx.textAlign='center';ctx.fillText('* * *',p.x,p.y-(e.type==='brute'?205:168)*z);}
-      drawHpBar(e.x,e.y,e.hp/e.maxhp,'#ff6b81',e.type==='brute'?86:66,e.type==='brute'?198:162);
+      if(e.type!=='boss')drawHpBar(e.x,e.y,e.hp/e.maxhp,'#ff6b81',e.type==='brute'?86:66,e.type==='brute'?198:162);
       return;
     }
   }
