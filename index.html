@@ -297,6 +297,80 @@
     #guideTabs{flex-direction:row;overflow-x:auto;overflow-y:hidden;padding-bottom:4px}
     .gtab{white-space:nowrap}
   }
+
+  /* ---------- phone fit: compact = effective (rotated) height ---------- */
+  #chapterRow,#charGrid,#charDetail,#guideBody,#guideTabs,#revealGrid,.card{-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-x pan-y;scrollbar-width:thin}
+  #reveal{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
+  #summonMain,#pvpMain,#charMain,#guideMain{min-height:0}
+  body.compact .topbar{padding:calc(6px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) 0 calc(14px + env(safe-area-inset-left))}
+  body.compact .screentitle{font-size:19px;letter-spacing:3px}
+  body.compact .screensub{font-size:10px}
+  body.compact .backbtn{padding:6px 14px;font-size:12.5px}
+  body.compact .gembox{padding:5px 12px;font-size:14px}
+  body.compact #homeMain{grid-template-columns:1.15fr .8fr .95fr;padding:0 calc(18px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(18px + env(safe-area-inset-left));gap:6px}
+  body.compact #gameTitle{font-size:clamp(34px,7.2vh,52px);letter-spacing:5px}
+  body.compact #gameTag{font-size:11px;letter-spacing:1.4px;margin:5px 0 9px}
+  body.compact .factionbox{padding:9px 12px;max-width:340px}
+  body.compact #factionName{font-size:16px;padding:6px 10px;margin:3px 0 7px}
+  body.compact .swatch{width:24px;height:24px}
+  body.compact #homeHeroes img{height:82%;max-width:62%;object-fit:contain}
+  body.compact #homeKira{height:74%!important}
+  body.compact .herocap{font-size:10px;padding:3px 8px}
+  body.compact #menuBtns{gap:7px}
+  body.compact .menubtn{padding:8px 14px;font-size:15.5px;letter-spacing:2px;gap:10px;border-radius:12px}
+  body.compact .menubtn svg{width:22px;height:22px;flex-basis:22px}
+  body.compact .menubtn small{font-size:9.5px;margin-top:1px}
+  body.compact .portrait{width:112px;padding:4px 6px 5px}
+  body.compact .face{width:27px;height:27px;flex-basis:27px}
+  body.compact .pname{font-size:11.5px}body.compact .pfaction{font-size:8.5px}
+  body.compact #buttons{width:206px;height:206px}
+  body.compact #btnNormal{width:90px;height:90px;bottom:20px}
+  body.compact #btnA1{width:62px;height:62px;right:96px}
+  body.compact #btnA2{width:62px;height:62px;right:90px;bottom:76px}
+  body.compact #btnA3{width:62px;height:62px;right:30px;bottom:120px}
+  body.compact #btnSpecial{width:68px;height:68px;right:108px;bottom:134px}
+  body.compact #btnDodge{width:54px;height:54px;right:166px;bottom:52px}
+  body.compact #specialwrap{bottom:222px;width:160px}
+  body.compact #objective{font-size:13px;padding:6px 14px;max-width:56%}
+  body.compact #bossbar{top:52px;width:min(420px,50%)}
+  body.compact .topbtn{width:38px;height:38px}
+  body.compact .card{padding:12px 20px;max-height:96%}
+  body.compact .card h1{font-size:34px}body.compact .card h2{margin:2px 0 6px;font-size:13px}
+  body.compact .card p{font-size:13px;line-height:1.4;margin:6px 0}
+  body.compact .controls{font-size:11.5px;margin:8px auto;gap:6px 18px}
+  body.compact .bigbtn{margin-top:8px;padding:11px 36px;font-size:16px}
+  body.compact #chapterRow{padding:6px 18px 12px;gap:12px}
+  body.compact .chapter{flex-basis:172px;padding:12px}
+  body.compact .chapter h3{font-size:17px}body.compact .chapter p{font-size:11.5px}
+  body.compact #summonMain{padding:0 20px 10px}
+  body.compact #featured img{height:92%;max-width:88%;object-fit:contain}
+  body.compact #featuredCap .fname{font-size:20px}body.compact #featuredCap .ffac{font-size:11px}
+  body.compact .rates{font-size:12.5px;padding:9px 13px;line-height:1.55}
+  body.compact .summonbtn{padding:11px;font-size:16px}
+  body.compact #summonPanel{gap:9px}
+  body.compact .champcard{width:190px;padding:12px 10px}
+  body.compact .champcard .art{height:132px}
+  body.compact #revealGrid{padding:6px 16px;gap:8px;width:98%}
+  body.compact #revealGrid .art{height:60px}
+  body.compact #pvpMain,body.compact #charMain{padding:10px 18px 14px;gap:12px}
+  body.compact .opp{padding:12px}.opp h3{font-size:18px}
+  body.compact .opp .team img{height:80px}
+  body.compact #charGrid{grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:9px}
+  body.compact .charcell .art{height:74px}
+  body.compact #charDetail{padding:13px;min-width:240px}
+  body.compact #charDetail .art{flex-basis:104px}
+  body.compact #charDetail .art img{max-height:180px;max-width:104px}
+  body.compact #charDetail h3{font-size:22px}
+  body.compact #guideNav{height:100%;min-height:0}body.compact #guideTabs{flex:1;min-height:0;justify-content:flex-start;flex-direction:column;overflow-y:auto;overflow-x:hidden}body.compact .gtab{flex:0 0 auto}body.compact #charGrid{grid-template-columns:repeat(auto-fill,124px);justify-content:start}body.compact #guideMain{grid-template-columns:168px 1fr;padding:8px 16px 12px;gap:12px}
+  body.compact .gtab{padding:5px 10px;font-size:11.5px;letter-spacing:.8px}
+  body.compact #guideTabs{gap:5px}
+  body.compact .gtab svg{width:17px;height:17px;flex-basis:17px}
+  body.compact #guideSearch{padding:8px 11px;font-size:13px}
+  body.compact #guideBody{padding:13px 16px}
+  body.compact #guideBody h2{font-size:20px}
+  body.compact .ggrid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:9px}
+  body.compact .gcard{padding:9px 11px}body.compact .gcard p{font-size:12.5px}
+  body.compact .wheelwrap svg{width:164px}
 </style>
 </head>
 <body>
@@ -351,8 +425,8 @@
       <div id="homeHeroes">
         <img id="homeRoland" src="sprites/roland-idle.png" alt="Roland">
         <img id="homeKira" src="sprites/kira-idle.png" alt="Kira">
-        <span class="herocap" style="left:16%">Kira</span>
-        <span class="herocap" style="right:10%">Roland</span>
+        <span class="herocap" style="left:16%">Roland</span>
+        <span class="herocap" style="right:10%">Kira</span>
       </div>
       <div id="menuBtns">
         <button class="menubtn primary" data-go="scrStory"><svg viewBox="0 0 24 24" fill="none" stroke="#ffd977" stroke-width="1.8"><path d="M4 20V6a2 2 0 0 1 2-2h13v14H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 1 2-2h13"/></svg><span>Story<small>Chapter 1 awaits</small></span></button>
@@ -451,14 +525,18 @@ const angTo=(a,b)=>Math.atan2(b.y-a.y,b.x-a.x);
 const rand=(a,b)=>a+Math.random()*(b-a);
 let W=0,H=0,DPR=1,rotated=false;
 function resize(){
-  rotated=window.innerHeight>window.innerWidth;
+  const vv=window.visualViewport;
+  const vw=Math.round(vv?vv.width:window.innerWidth),vh=Math.round(vv?vv.height:window.innerHeight);
+  rotated=vh>vw;
   document.body.classList.toggle('rotated',rotated);
-  const w=rotated?window.innerHeight:window.innerWidth;
-  const h=rotated?window.innerWidth:window.innerHeight;
+  const w=rotated?vh:vw;
+  const h=rotated?vw:vh;
+  document.body.classList.toggle('compact',h<=520);
+  const wrapEl=$('wrap');wrapEl.style.width=w+'px';wrapEl.style.height=h+'px';
   DPR=Math.min(2,window.devicePixelRatio||1);
   W=w;H=h;canvas.width=Math.round(w*DPR);canvas.height=Math.round(h*DPR);
 }
-window.addEventListener('resize',resize);resize();
+window.addEventListener('resize',resize);window.addEventListener('orientationchange',()=>setTimeout(resize,60));if(window.visualViewport)window.visualViewport.addEventListener('resize',resize);resize();
 
 /* ---------- audio (synthesized, starts on first tap) ---------- */
 let AC=null,soundOn=true;
