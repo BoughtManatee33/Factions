@@ -117,13 +117,13 @@
   <div class="overlay" id="startcard">
     <div class="card">
       <h1>Factions</h1>
-      <h2>Step 1 Combat Prototype</h2>
+      <h2>Step 2 Sprite Pass</h2>
       <p>One hero fights on the field at a time. Move freely around the arena, dodge the red telegraphs, time your abilities, and switch to a bench teammate when the fight turns. Clear the courtyard, walk through the gate, and bring down the demon mini-boss.</p>
       <div class="controls">
         <div><b>Phone:</b> drag anywhere on the left to move. Tap the buttons on the right to attack, use abilities, dodge, and unleash your special. Tap a portrait to switch heroes.</div>
         <div><b>Computer:</b> WASD or arrow keys to move, J to attack, 1 / 2 / 3 for abilities, Space to dodge, Q for special, Tab to switch heroes. Mouse works on every button too.</div>
       </div>
-      <p class="small">Prototype sprites are placeholders for judging movement, camera, and timing. The real dark painterly sprite pass comes after this step is approved.</p>
+      <p class="small">Step 2 brings the real dark painterly sprites for the three heroes and the orcs. The demon mini-boss sprite is next.</p>
       <button class="bigbtn" id="btnStart">Enter the Arena</button>
     </div>
   </div>
@@ -182,6 +182,9 @@ const AREAS=[
  {name:'Ruined Courtyard',w:2500,h:1550,gate:{x:1250,y:120}},
  {name:'Gate of Embers',w:2300,h:1450,gate:null}
 ];
+const SPRITES={};
+for(const n of['seraphine','roland','kira','orc']){SPRITES[n]={};for(const pose of['idle','run','attack']){const im=new Image();im.src='sprites/'+n+'-'+pose+'.png';SPRITES[n][pose]=im;}}
+function spriteReady(im){return im&&im.complete&&im.naturalWidth>0;}
 let G=null;
 function makeHero(def,i){return{def,i,x:0,y:0,vx:0,vy:0,hp:def.hp,maxhp:def.hp,face:-Math.PI/2,walk:0,attackT:0,attackDur:.24,combo:0,comboT:0,lockT:0,iframeT:0,shield:0,shieldT:0,speedBuffT:0,cds:[0,0,0],dead:false,flashT:0};}
 function makeEnemy(type,x,y){
@@ -330,7 +333,7 @@ function checkAreaClear(){
   if(left<=0){G.gateOpen=true;setObjective('Walk north through the glowing gate');showBanner('Gate Open','Walk through to the next area');SFX.gate();}
   else setObjective('Clear the courtyard — '+left+' '+(left===1?'enemy':'enemies')+' remain');
 }
-function winGame(){if(G.over)return;G.over=true;$('bossbar').style.display='none';showEnd('Victory','The demon mini-boss has fallen','Step 1 complete. Judge the movement, camera, character size, dodge timing, ability feel, and switching. Tell Muse what felt sick and what felt wrong, and that becomes the Step 2 fix list.');}
+function winGame(){if(G.over)return;G.over=true;$('bossbar').style.display='none';showEnd('Victory','The demon mini-boss has fallen','Step 2 sprite pass complete for the heroes and orcs. Judge whether the characters look sick at play size, whether the poses read clearly in motion, and whether anyone still looks like shapes.');}
 function loseGame(){if(G.over)return;G.over=true;showEnd('Defeated','The arena claims another team','Step 1 is for judging feel, not pride. Play again and test whether dodging the red telegraphs and switching heroes gives you a fair way back into the fight.');}
 function showEnd(t,s,txt){$('endtitle').textContent=t;$('endsub').textContent=s;$('endtext').textContent=txt;$('endcard').style.display='flex';}
 /* ---------- update ---------- */
@@ -353,7 +356,7 @@ function update(dt){
   h.attackT=Math.max(0,h.attackT-dt);h.comboT=Math.max(0,h.comboT-dt);h.lockT=Math.max(0,h.lockT-dt);
   h.iframeT=Math.max(0,h.iframeT-dt);h.speedBuffT=Math.max(0,h.speedBuffT-dt);h.spinT=Math.max(0,(h.spinT||0)-dt);
   if(h.shieldT>0){h.shieldT-=dt;if(h.shieldT<=0)h.shield=0;}
-  const mv=moveVector();
+  const mv=moveVector();h.moving=(h.lockT<=0&&(mv.x||mv.y))||Math.hypot(h.vx,h.vy)>160;
   if(h.lockT<=0&&(mv.x||mv.y)){
     const sp=h.def.speed*(h.speedBuffT>0?1.38:1);
     h.x+=mv.x*sp*dt;h.y+=mv.y*sp*dt;h.face=Math.atan2(mv.y,mv.x);h.walk+=dt*11;
@@ -516,6 +519,21 @@ function drawTelegraph(e){
 function shadow(x,y,r){const p=toScreen(x,y);ctx.fillStyle='rgba(0,0,0,.45)';ctx.beginPath();ctx.ellipse(p.x,p.y,r*p.z,r*p.z*.34,0,0,Math.PI*2);ctx.fill();return p;}
 function limb(x1,y1,x2,y2,w,color){ctx.strokeStyle=color;ctx.lineWidth=w;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();}
 function drawHero(h){
+  const spr=SPRITES[{celestial:'seraphine',knight:'roland',ninja:'kira'}[h.def.id]];
+  const pose=h.attackT>0||h.spinT>0?'attack':(h.moving?'run':'idle');
+  if(spr&&spriteReady(spr[pose])){
+    const p=shadow(h.x,h.y,46),z=p.z,size=202*z;
+    const bob=h.moving?Math.abs(Math.sin(h.walk))*7*z:Math.sin(G.time*2.4)*2.2*z;
+    ctx.save();ctx.translate(p.x,p.y+8*z-bob);
+    if(Math.cos(h.face)<0)ctx.scale(-1,1);
+    if(h.iframeT>0&&Math.floor(G.time*18)%2===0)ctx.globalAlpha=.55;
+    if(h.flashT>0)ctx.filter='brightness(2.1)';
+    ctx.drawImage(spr[pose],-size/2,-size,size,size);
+    ctx.restore();
+    if(h.shield>0){ctx.save();ctx.translate(p.x,p.y);ctx.scale(z,z);ctx.strokeStyle='rgba(159,216,255,.8)';ctx.lineWidth=4;ctx.beginPath();ctx.ellipse(0,-72,56,76,0,0,Math.PI*2);ctx.stroke();ctx.restore();}
+    drawHpBar(h.x,h.y,h.hp/h.maxhp,'#57d977',76,168);
+    return;
+  }
   const p=shadow(h.x,h.y,42),z=p.z;
   ctx.save();ctx.translate(p.x,p.y);ctx.scale(z,z);
   if(h.iframeT>0&&Math.floor(G.time*18)%2===0)ctx.globalAlpha=.55;
@@ -563,6 +581,23 @@ function drawHero(h){
   drawHpBar(h.x,h.y,h.hp/h.maxhp,'#57d977',76,128);
 }
 function drawEnemy(e){
+  if(e.type!=='boss'){
+    const pose=(e.state==='windup'||e.state==='strike')?'attack':(e.state==='chase'?'run':'idle');
+    const im=SPRITES.orc[pose];
+    if(spriteReady(im)){
+      const p=shadow(e.x,e.y,e.r+14),z=p.z,size=(e.type==='brute'?214:172)*z;
+      const bob=e.state==='chase'?Math.abs(Math.sin(e.walk))*6*z:0;
+      ctx.save();ctx.translate(p.x,p.y+8*z-bob);
+      if(Math.cos(e.face)<0)ctx.scale(-1,1);
+      if(e.flashT>0)ctx.filter='brightness(2.1)';
+      if(e.type==='brute')ctx.filter=(e.flashT>0?'brightness(2.1) ':'')+'saturate(1.25) hue-rotate(-12deg)';
+      ctx.drawImage(im,-size/2,-size,size,size);
+      ctx.restore();
+      if(e.stunT>0){ctx.fillStyle='#ffd977';ctx.font='bold '+(24*z)+'px Georgia';ctx.textAlign='center';ctx.fillText('* * *',p.x,p.y-(e.type==='brute'?205:168)*z);}
+      drawHpBar(e.x,e.y,e.hp/e.maxhp,'#ff6b81',e.type==='brute'?86:66,e.type==='brute'?198:162);
+      return;
+    }
+  }
   const p=shadow(e.x,e.y,e.r+12),z=p.z,s=e.scale;
   ctx.save();ctx.translate(p.x,p.y);ctx.scale(z*s,z*s);
   const flip=Math.cos(e.face)<0?-1:1,bob=Math.abs(Math.sin(e.walk))*3;
@@ -664,7 +699,7 @@ function refreshPortraits(){
   G.heroes.forEach((h,i)=>{
     const d=document.createElement('div');
     d.className='portrait'+(i===G.active?' active':'')+(h.dead?' dead':'');
-    d.innerHTML='<div class="row"><div class="face '+h.def.id+'"></div><div><div class="pname">'+h.def.name+'</div><div class="pfaction">'+h.def.faction+'</div></div></div>'+
+    d.innerHTML='<div class="row"><div class="face '+h.def.id+'" style="background-image:url(sprites/'+({celestial:'seraphine',knight:'roland',ninja:'kira'}[h.def.id])+'-idle.png);background-size:240%;background-position:center 12%"></div><div><div class="pname">'+h.def.name+'</div><div class="pfaction">'+h.def.faction+'</div></div></div>'+
       '<div class="hpbar"><div class="hpfill" style="width:'+clamp(h.hp/h.maxhp*100,0,100)+'%"></div></div>';
     d.addEventListener('pointerdown',e=>{e.preventDefault();audio();switchHero(i);});
     wrap.appendChild(d);
