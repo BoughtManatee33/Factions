@@ -68,7 +68,7 @@
   #banner.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
   #bannertitle{font-size:clamp(26px,5vw,52px);line-height:1.08;font-weight:bold;letter-spacing:4px;text-transform:uppercase;color:#ffe9b0;text-shadow:0 0 24px rgba(255,180,60,.65),0 4px 0 #000}
   #bannersub{font-size:clamp(13px,2vw,19px);letter-spacing:2px;color:#f3e9d2;text-shadow:0 2px 8px #000}
-  .overlay{position:absolute;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 35%,rgba(58,38,96,.88),rgba(5,4,12,.94));padding:18px}
+  .overlay{position:absolute;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 35%,rgba(58,38,96,.88),rgba(5,4,12,.94));padding:calc(18px + env(safe-area-inset-top)) calc(18px + env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) calc(18px + env(safe-area-inset-left))}
   .card{max-width:680px;width:100%;max-height:94%;overflow:auto;text-align:center;padding:26px 30px;background:linear-gradient(165deg,rgba(30,22,52,.96),rgba(12,9,26,.97));border:1px solid rgba(216,178,90,.6);border-radius:18px;box-shadow:0 24px 70px rgba(0,0,0,.7)}
   .card h1{margin:0;font-size:clamp(34px,7vw,56px);letter-spacing:8px;text-transform:uppercase;color:#ffe9b0}
   .card h2{margin:4px 0 14px;font-size:clamp(13px,2.4vw,18px);letter-spacing:3px;text-transform:uppercase;color:#cbb27a;font-weight:normal}
@@ -96,7 +96,7 @@
   .screen{position:absolute;inset:0;z-index:20;display:none;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,rgba(88,52,140,.55),transparent 55%),radial-gradient(ellipse at 85% 90%,rgba(216,178,90,.14),transparent 50%),linear-gradient(165deg,#17102c,#07060d 70%)}
   .screen.on{display:flex;flex-direction:column}
   .screen:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 90px,rgba(255,255,255,.018) 90px 92px);pointer-events:none}
-  .topbar{position:relative;display:flex;align-items:center;gap:14px;padding:12px 20px 4px;z-index:2}
+  .topbar{position:relative;display:flex;align-items:center;gap:14px;padding:calc(12px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) 4px calc(20px + env(safe-area-inset-left));z-index:2}
   .backbtn{padding:8px 18px;border-radius:999px;border:1px solid rgba(216,178,90,.6);background:rgba(16,12,30,.85);color:#ffe9b0;font-family:inherit;font-size:14px;letter-spacing:1px;cursor:pointer}
   .backbtn:active{transform:scale(.95)}
   .screentitle{font-size:26px;letter-spacing:5px;text-transform:uppercase;color:#ffe9b0;text-shadow:0 0 18px rgba(255,180,60,.35)}
@@ -104,7 +104,7 @@
   .gembox{margin-left:auto;display:flex;align-items:center;gap:8px;padding:7px 16px;border:1px solid rgba(140,220,255,.5);border-radius:999px;background:rgba(10,20,36,.8);color:#bfeaff;font-size:16px}
   .gembox svg{width:18px;height:18px}
   /* home */
-  #homeMain{position:relative;flex:1;display:grid;grid-template-columns:1.25fr 1fr .85fr;align-items:center;padding:0 34px;gap:10px;z-index:2;min-height:0}
+  #homeMain{position:relative;flex:1;display:grid;grid-template-columns:1.25fr 1fr .85fr;align-items:center;padding:0 calc(34px + env(safe-area-inset-right)) env(safe-area-inset-bottom) calc(34px + env(safe-area-inset-left));gap:10px;z-index:2;min-height:0}
   #gameTitle{font-size:clamp(52px,9vw,104px);margin:0;letter-spacing:10px;line-height:.95;color:#ffe9b0;text-shadow:0 0 34px rgba(255,180,60,.45),0 5px 0 #000}
   #gameTag{margin:10px 0 18px;font-size:15px;letter-spacing:2px;color:#d8c9a3;text-transform:uppercase}
   .factionbox{background:linear-gradient(160deg,rgba(30,22,52,.9),rgba(12,9,26,.92));border:1px solid rgba(216,178,90,.55);border-left:6px solid var(--banner);border-radius:14px;padding:14px 16px;max-width:420px}
@@ -128,7 +128,7 @@
   .menubtn small{display:block;font-size:11px;letter-spacing:1.6px;color:#cbb27a;margin-top:2px}
   .menubtn.primary{background:linear-gradient(160deg,#8a6420,#3d2a0c);border-color:#ffd977}
   /* story */
-  #chapterRow{position:relative;flex:1;display:flex;gap:16px;align-items:stretch;padding:8px 24px 18px;min-height:0;overflow-x:auto;overflow-y:hidden;z-index:2;touch-action:pan-x}
+  #chapterRow{position:relative;flex:1;display:flex;gap:16px;align-items:stretch;padding:8px calc(24px + env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) calc(24px + env(safe-area-inset-left));min-height:0;overflow-x:auto;overflow-y:hidden;z-index:2;touch-action:pan-x}
   .chapter{flex:0 0 196px;display:flex;flex-direction:column;border-radius:16px;border:1px solid rgba(216,178,90,.5);background:linear-gradient(170deg,rgba(40,28,72,.95),rgba(12,9,26,.97));padding:16px;position:relative;overflow:hidden}
   .chapter.locked{opacity:.62;filter:saturate(.55)}
   .chapter .chnum{font-size:12px;letter-spacing:3px;color:#cbb27a;text-transform:uppercase}
@@ -140,7 +140,7 @@
   .chapter .lockbtn{padding:10px;border-radius:999px;border:1px solid rgba(216,178,90,.4);background:rgba(0,0,0,.35);color:#b9a888;font-family:inherit;font-size:14px;letter-spacing:2px;text-transform:uppercase}
   .chapter .teamnote{font-size:12px;color:#cbb27a;margin-bottom:10px;letter-spacing:.5px}
   /* summon */
-  #summonMain{position:relative;flex:1;display:grid;grid-template-columns:1.35fr .9fr;gap:8px;padding:2px 30px 18px;z-index:2;min-height:0}
+  #summonMain{position:relative;flex:1;display:grid;grid-template-columns:1.35fr .9fr;gap:8px;padding:2px calc(30px + env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) calc(30px + env(safe-area-inset-left));z-index:2;min-height:0}
   #featured{position:relative;display:flex;align-items:flex-end;justify-content:center;min-height:0}
   #featuredGlow{position:absolute;bottom:6%;width:min(430px,80%);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,217,119,.8),rgba(255,154,60,.38) 45%,transparent 70%);animation:glowpulse 2.6s ease-in-out infinite}
   @keyframes glowpulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.12);opacity:1}}
@@ -161,6 +161,32 @@
   .summonbtn:disabled{opacity:.45;cursor:default}
   .summonbtn small{display:block;font-size:12px;letter-spacing:1.6px;font-weight:normal;margin-top:3px}
   #summonMsg{font-size:13px;color:#ffb3c8;min-height:17px;text-align:center}
+  /* Seal Coin */
+  .sealcoin{display:flex;align-items:center;gap:13px;width:100%;text-align:left;font-family:inherit;color:#fff7e0;cursor:pointer;border:1px solid #ffd977;border-radius:15px;padding:12px 15px;background:linear-gradient(150deg,rgba(122,84,18,.96),rgba(42,27,8,.97));box-shadow:0 0 24px rgba(255,210,62,.35),0 12px 30px rgba(0,0,0,.5)}
+  .sealcoin:hover{filter:brightness(1.1)} .sealcoin:active{transform:scale(.98)}
+  .sealcoin svg{width:52px;height:52px;flex:0 0 52px;filter:drop-shadow(0 0 10px rgba(255,210,62,.8));animation:coinfloat 2.6s ease-in-out infinite}
+  @keyframes coinfloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-4px) rotate(3deg)}}
+  .sealcoin b{display:block;font-size:17px;letter-spacing:1.6px;text-transform:uppercase;color:#ffe9b0}
+  .sealcoin small{display:block;font-size:12.5px;line-height:1.45;color:#f2dfae;margin-top:2px;letter-spacing:.2px;text-transform:none}
+  .sealcoin .coinstate{margin-left:auto;flex:0 0 auto;font-size:11px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;color:#241605;background:linear-gradient(180deg,#ffe9a8,#d8a94e);border-radius:999px;padding:7px 11px}
+  .sealcoin.used,.sealcoin.locked{cursor:default;filter:saturate(.45);opacity:.78;box-shadow:none}
+  .sealcoin.used svg,.sealcoin.locked svg{animation:none}
+  .sealcoin.used .coinstate,.sealcoin.locked .coinstate{background:rgba(255,255,255,.14);color:#e6dcc0}
+  #sealCoinHome{margin-top:2px}
+  #coinConfirm{position:absolute;inset:0;z-index:40;display:none;align-items:center;justify-content:center;background:rgba(3,2,9,.78);padding:calc(18px + env(safe-area-inset-top)) calc(18px + env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) calc(18px + env(safe-area-inset-left))}
+  #coinConfirm.on{display:flex}
+  .coinpanel{width:min(460px,94vw);text-align:center;border:1px solid #ffd977;border-radius:20px;padding:24px 24px 20px;background:linear-gradient(170deg,rgba(52,36,86,.98),rgba(13,9,28,.99));box-shadow:0 30px 80px rgba(0,0,0,.8),0 0 40px rgba(255,210,62,.25)}
+  .coinpanel svg{width:92px;height:92px;filter:drop-shadow(0 0 18px rgba(255,210,62,.85));animation:coinfloat 2.6s ease-in-out infinite}
+  .coinpanel h2{margin:8px 0 4px;color:#ffe9b0;font-size:28px;letter-spacing:2px;text-transform:uppercase}
+  .coinpanel p{color:#e6dcc0;line-height:1.55;font-size:15px;margin:8px 0}
+  .coinpanel .odds{border:1px solid rgba(255,217,119,.45);background:rgba(90,64,16,.3);border-radius:12px;padding:10px 12px;color:#ffeec4;font-size:13.5px;line-height:1.55}
+  .coinbtns{display:flex;gap:12px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+  #coinRevealCoin{position:absolute;left:50%;top:42%;width:min(220px,52vw);aspect-ratio:1;transform:translate(-50%,-50%);display:none;z-index:3;pointer-events:none}
+  #coinRevealCoin.on{display:block;animation:coinspin 1.5s cubic-bezier(.2,.8,.3,1) both}
+  #coinRevealCoin svg{width:100%;height:100%;filter:drop-shadow(0 0 34px rgba(255,210,62,.95))}
+  @keyframes coinspin{0%{transform:translate(-50%,-50%) scale(.35) rotateY(0);opacity:0}18%{opacity:1}72%{transform:translate(-50%,-54%) scale(1.08) rotateY(900deg);opacity:1}100%{transform:translate(-50%,-50%) scale(1.65) rotateY(1080deg);opacity:0}}
+  #revealCaption{display:none;z-index:4;text-align:center;color:#ffe9b0;font-size:15px;letter-spacing:2.4px;text-transform:uppercase;margin-bottom:10px;text-shadow:0 0 18px rgba(255,210,62,.8)}
+  @media (max-height:480px){.sealcoin{padding:8px 12px}.sealcoin svg{width:40px;height:40px;flex-basis:40px}.sealcoin b{font-size:14px}.sealcoin small{font-size:11px}.coinpanel{padding:14px}.coinpanel svg{width:58px;height:58px}.coinpanel h2{font-size:21px}.coinpanel p{font-size:13px;margin:5px 0}}
   /* summon reveal */
   #reveal{position:absolute;inset:0;z-index:30;display:none;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(ellipse at 50% 45%,#2c1850,#04030a 78%);overflow:hidden}
   #reveal.on{display:flex}
@@ -188,9 +214,9 @@
   #revealGrid .starrow{font-size:13px;letter-spacing:2px}
   #revealGrid .silhouette{width:64px;height:92px;font-size:36px}
   #revealBtns{display:none;gap:14px;margin-top:18px}
-  #skipReveal{position:absolute;right:22px;bottom:20px}
+  #skipReveal{position:absolute;right:calc(22px + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom))}
   /* pvp + characters */
-  #pvpMain,#charMain{position:relative;flex:1;display:flex;gap:16px;padding:14px 24px 22px;z-index:2;min-height:0}
+  #pvpMain,#charMain{position:relative;flex:1;display:flex;gap:16px;padding:14px calc(24px + env(safe-area-inset-right)) calc(22px + env(safe-area-inset-bottom)) calc(24px + env(safe-area-inset-left));z-index:2;min-height:0}
   .opp{flex:1;min-width:0;display:flex;flex-direction:column;border-radius:16px;border:1px solid rgba(216,178,90,.5);background:linear-gradient(170deg,rgba(40,28,72,.95),rgba(12,9,26,.97));padding:16px}
   .opp h3{margin:0 0 2px;font-size:22px;color:#ffe9b0}
   .opp .power{color:#ffb3c8;font-size:14px;letter-spacing:1.6px;text-transform:uppercase}
@@ -252,7 +278,7 @@
   #chapterRow::-webkit-scrollbar,#charGrid::-webkit-scrollbar,#charDetail::-webkit-scrollbar,#guideBody::-webkit-scrollbar{height:8px;width:8px}
   #chapterRow::-webkit-scrollbar-thumb,#charGrid::-webkit-scrollbar-thumb,#charDetail::-webkit-scrollbar-thumb,#guideBody::-webkit-scrollbar-thumb{background:rgba(216,178,90,.45);border-radius:99px}
   #chapterRow::-webkit-scrollbar-track,#charGrid::-webkit-scrollbar-track,#charDetail::-webkit-scrollbar-track,#guideBody::-webkit-scrollbar-track{background:rgba(255,255,255,.05);border-radius:99px}
-  #guideMain{position:relative;flex:1;display:grid;grid-template-columns:208px 1fr;gap:16px;padding:12px 24px 20px;z-index:2;min-height:0}
+  #guideMain{position:relative;flex:1;display:grid;grid-template-columns:208px 1fr;gap:16px;padding:12px calc(24px + env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) calc(24px + env(safe-area-inset-left));z-index:2;min-height:0}
   #guideNav{display:flex;flex-direction:column;gap:10px;min-height:0}
   #guideSearch{width:100%;padding:10px 13px;font-family:inherit;font-size:14px;color:#fff7e0;background:rgba(0,0,0,.45);border:1px solid rgba(87,230,217,.5);border-radius:999px;outline:none}
   #guideSearch:focus{border-color:#57e6d9;box-shadow:0 0 14px rgba(87,230,217,.3)}
@@ -316,8 +342,13 @@
   body.compact #homeHeroes img{height:82%;max-width:62%;object-fit:contain}
   body.compact #homeKira{height:74%!important}
   body.compact .herocap{font-size:10px;padding:3px 8px}
-  body.compact #menuBtns{gap:6px}
-  body.compact .menubtn{padding:6px 13px;font-size:14.5px;letter-spacing:2px;gap:9px;border-radius:12px}
+  body.compact #menuBtns{gap:5px;max-height:100%;overflow-y:auto;padding-right:2px;touch-action:pan-y}
+  body.compact .sealcoin{padding:6px 10px;gap:9px;border-radius:12px}
+  body.compact .sealcoin svg{width:34px;height:34px;flex-basis:34px}
+  body.compact .sealcoin b{font-size:13px}
+  body.compact .sealcoin small{font-size:10.5px;line-height:1.3}
+  body.compact .sealcoin .coinstate{font-size:9.5px;padding:5px 8px}
+  body.compact .menubtn{padding:5px 13px;font-size:14px;letter-spacing:2px;gap:9px;border-radius:12px}
   body.compact .menubtn svg{width:20px;height:20px;flex-basis:20px}
   body.compact .menubtn small{font-size:9.5px;margin-top:1px}
   body.compact .portrait{width:112px;padding:4px 6px 5px}
@@ -347,7 +378,10 @@
   body.compact #featuredCap .fname{font-size:20px}body.compact #featuredCap .ffac{font-size:11px}
   body.compact .rates{font-size:12.5px;padding:9px 13px;line-height:1.55}
   body.compact .summonbtn{padding:11px;font-size:16px}
-  body.compact #summonPanel{gap:9px}
+  body.compact #summonPanel{gap:7px;overflow-y:auto;justify-content:flex-start;padding-right:2px;touch-action:pan-y}
+  body.compact .rates{font-size:11.5px;line-height:1.45;padding:8px 12px}
+  body.compact .summonbtn{padding:9px;font-size:15px}
+  body.compact #summonMsg{min-height:0}
   body.compact .champcard{width:190px;padding:12px 10px}
   body.compact .champcard .art{height:132px}
   body.compact #revealGrid{padding:6px 16px;gap:8px;width:98%}
@@ -427,7 +461,7 @@
   .fullcardbtn{position:absolute;top:12px;left:12px;z-index:4;display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;border:1px solid rgba(255,217,119,.7);background:rgba(5,3,12,.78);color:#ffe9b0;font-family:inherit;font-size:13px;letter-spacing:.6px;cursor:pointer;backdrop-filter:blur(3px);transition:transform .12s,border-color .12s,background .12s}
   .fullcardbtn svg{width:16px;height:16px;flex:0 0 16px}
   .fullcardbtn:hover,.fullcardbtn:focus-visible{border-color:#ffd977;background:rgba(42,28,78,.92);transform:translateY(-1px);outline:none}
-  #fullCardOverlay{position:absolute;inset:0;z-index:40;display:none;align-items:center;justify-content:center;background:rgba(3,2,9,.93);backdrop-filter:blur(5px);padding:18px}
+  #fullCardOverlay{position:absolute;inset:0;z-index:40;display:none;align-items:center;justify-content:center;background:rgba(3,2,9,.93);backdrop-filter:blur(5px);padding:calc(18px + env(safe-area-inset-top)) calc(18px + env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) calc(18px + env(safe-area-inset-left))}
   #fullCardOverlay.on{display:flex}
   .fullcardwrap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:100%;height:100%;max-width:100%;max-height:100%;animation:fullcardin .22s ease}
   @keyframes fullcardin{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
@@ -459,7 +493,7 @@
   body.compact .sacPanel{padding:13px}
 
   /* ---------- collection ---------- */
-  #collectionMain{position:relative;flex:1;display:flex;flex-direction:column;gap:9px;padding:8px 22px 16px;z-index:2;min-height:0}
+  #collectionMain{position:relative;flex:1;display:flex;flex-direction:column;gap:9px;padding:8px calc(22px + env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) calc(22px + env(safe-area-inset-left));z-index:2;min-height:0}
   #collectionSummary{display:flex;align-items:center;gap:14px;padding:9px 14px;border:1px solid rgba(216,178,90,.48);border-radius:14px;background:linear-gradient(160deg,rgba(40,28,72,.92),rgba(12,9,26,.95))}
   .collBigCount{font-size:25px;line-height:1;color:#ffe9b0;white-space:nowrap}.collBigCount small{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:#cbb27a}
   .collProgress{flex:1;min-width:90px}.collProgressTop{display:flex;justify-content:space-between;gap:10px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#cbb27a;margin-bottom:5px}
@@ -531,6 +565,102 @@
     #collectionDetail{flex:0 0 42%;max-width:none;min-width:0}
     #collectionGridWrap{flex:1}
   }
+
+  /* ---------- collection phone: compact toolbar, collapsible filters, detail sheet ---------- */
+  #collectionToolbar{display:none}
+  #collectionFilterPanel{display:flex;flex-direction:column;gap:9px}
+  #collectionBackdrop{display:none}
+  .collDetailClose{display:none}
+  body.compact #collectionMain{gap:5px;padding-top:4px}
+  body.compact #collectionSummary{padding:4px 11px;border-radius:11px}
+  body.compact .collBigCount{font-size:17px}
+  body.compact .collProgressTop{font-size:9.5px;margin-bottom:3px}
+  body.compact .collTrack{height:7px}
+  body.compact #sealCoinCollection{padding:4px 11px;gap:9px;border-radius:11px}
+  body.compact #sealCoinCollection svg{width:25px;height:25px;flex-basis:25px}
+  body.compact #sealCoinCollection b{font-size:12.5px;display:inline}
+  body.compact #sealCoinCollection small{display:inline;font-size:11px;margin:0 0 0 8px}
+  body.compact #collectionToolbar{display:flex;align-items:center;gap:10px;min-height:34px}
+  #collectionFilterBtn{display:inline-flex;align-items:center;gap:8px;padding:7px 15px;border-radius:999px;border:1px solid rgba(216,178,90,.65);background:linear-gradient(160deg,rgba(46,32,80,.95),rgba(16,12,34,.96));color:#ffe9b0;font-family:inherit;font-size:13px;letter-spacing:1.4px;text-transform:uppercase;cursor:pointer;flex:0 0 auto}
+  #collectionFilterBtn svg{width:16px;height:16px}
+  #collectionFilterBtn .fcount{display:none;min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:linear-gradient(180deg,#ffe1a0,#d8a94e);color:#241605;font-weight:bold;font-size:11.5px;align-items:center;justify-content:center;letter-spacing:0}
+  #collectionFilterBtn.hasactive .fcount{display:inline-flex}
+  #collectionFilterBtn[aria-expanded="true"]{border-color:#ffd977;box-shadow:0 0 14px rgba(255,217,119,.3)}
+  #collectionToolbarLine{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#cbb27a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  body.compact #collectionFilterPanel{display:none;gap:6px;padding:8px 10px;border:1px solid rgba(216,178,90,.45);border-radius:13px;background:linear-gradient(165deg,rgba(34,24,62,.97),rgba(12,9,26,.98));box-shadow:0 16px 36px rgba(0,0,0,.55)}
+  body.compact #collectionFilterPanel.open{display:flex}
+  body.compact #collectionControls{flex-wrap:wrap}
+  body.compact .collSearchWrap{flex:1 1 200px;max-width:none}
+  body.compact #collectionResultLine{display:none}
+  body.compact #collectionBody{position:relative;flex:1;min-height:0}
+  body.compact #collectionGridWrap{flex:1;min-height:0}
+  body.compact #collectionGrid{grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:7px;padding:2px 4px 10px 2px;scroll-padding-top:2px}
+  body.compact .collArt{height:58px}
+  body.compact .collMeta{padding:5px 8px 7px}
+  body.compact .collMeta .starrow{font-size:10.5px;letter-spacing:1.5px}
+  body.compact .collMeta h4{font-size:12px;line-height:1.15;min-height:28px;margin:2px 0 1px}
+  body.compact .collMeta .cfac{font-size:8.5px;letter-spacing:1.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  body.compact .collMeta .ownedLine,body.compact .collMeta .lockedLine{margin-top:3px;font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  body.compact .collStatus{top:5px;left:5px;padding:3px 7px;font-size:8.5px;letter-spacing:.7px}
+  body.compact .collCopies{top:5px;right:5px;padding:3px 7px;font-size:10px}
+  body.compact #collectionBackdrop{display:block;position:absolute;inset:-6px;z-index:24;background:rgba(3,2,9,.66);opacity:0;pointer-events:none;transition:opacity .2s}
+  body.compact #scrCollection.detail-open #collectionBackdrop{opacity:1;pointer-events:auto}
+  body.compact #collectionDetail{position:absolute;top:0;right:0;bottom:0;z-index:25;width:min(430px,94%);min-width:0;max-width:none;flex:none;border-radius:16px 0 0 16px;box-shadow:-24px 0 60px rgba(0,0,0,.75);transform:translateX(106%);visibility:hidden;transition:transform .24s ease,visibility 0s linear .24s}
+  body.compact #scrCollection.detail-open #collectionDetail{transform:translateX(0);visibility:visible;transition:transform .24s ease}
+  body.compact #collectionDetail .detailHero{height:172px}
+  body.compact .collDetailClose{display:flex;position:absolute;top:9px;right:9px;z-index:6;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,217,119,.75);background:rgba(5,3,12,.85);color:#ffe9b0;font-family:inherit;font-size:17px;cursor:pointer;align-items:center;justify-content:center}
+  body.compact #collectionDetail .detailLevel{right:56px}
+
+  /* ---------- story: chapter list + mission menu ---------- */
+  #chapterRow{flex-direction:column;overflow-x:hidden;overflow-y:auto;touch-action:pan-y;align-items:stretch;gap:12px}
+  .chapter{flex:0 0 auto;height:auto;min-height:0;flex-direction:row;align-items:center;gap:16px;padding:15px 18px;cursor:pointer;text-align:left;width:100%;font-family:inherit;color:#f3e9d2}
+  .chapter .chmain{flex:1;min-width:0}
+  .chapter h3{margin:3px 0 2px}
+  .chapter p{flex:none;margin:7px 0 0}
+  .chapter .chside{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+  .chapter .chprog{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:#a8fff2;white-space:nowrap}
+  .chapter.locked .chprog{color:#b9a888}
+  .chapter .chchev{font-size:26px;color:#ffd977;line-height:1}
+  .chapter.locked{cursor:pointer}
+  #missionMain{position:relative;flex:1;display:flex;flex-direction:column;gap:10px;padding:8px calc(22px + env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) calc(22px + env(safe-area-inset-left));z-index:2;min-height:0}
+  #missionHead{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  #missionHead .mhdesc{flex:1;min-width:220px;font-size:14px;line-height:1.5;color:#e6dcc0}
+  #missionHead .teamnote{font-size:12.5px;color:#cbb27a;letter-spacing:.5px;white-space:nowrap}
+  #missionList{flex:1;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex;flex-direction:column;gap:10px;padding:2px 4px 10px 2px;min-height:0;scrollbar-width:thin}
+  #missionList::-webkit-scrollbar{width:8px}
+  #missionList::-webkit-scrollbar-thumb{background:rgba(216,178,90,.45);border-radius:99px}
+  .missioncard{display:flex;align-items:center;gap:15px;width:100%;padding:14px 17px;border-radius:15px;border:1px solid rgba(216,178,90,.45);background:linear-gradient(165deg,rgba(40,28,72,.95),rgba(12,9,26,.97));color:#fff7e0;font-family:inherit;text-align:left;cursor:pointer}
+  .missioncard .mnum{flex:0 0 42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid rgba(216,178,90,.7);color:#ffd977;font-weight:bold;font-size:18px}
+  .missioncard .mmain{flex:1;min-width:0}
+  .missioncard .mtitle{font-size:19px;line-height:1.2;color:#ffe9b0}
+  .missioncard .msub{font-size:11.5px;letter-spacing:1.3px;text-transform:uppercase;color:#cbb27a;margin-top:3px;line-height:1.45}
+  .missioncard .melite{font-size:13px;color:#ffb3c8;margin-top:5px;line-height:1.4}
+  .missioncard .mrew{flex:0 0 auto;text-align:right;font-size:13px;line-height:1.55;color:#dff4ff}
+  .missioncard .mrew small{display:block;color:#9a8ab8;font-size:11.5px}
+  .missioncard .mstate{flex:0 0 auto;min-width:86px;text-align:center;padding:9px 13px;border-radius:999px;font-size:12.5px;font-weight:bold;letter-spacing:1.8px;text-transform:uppercase;border:1px solid rgba(216,178,90,.5);color:#cbb27a}
+  .missioncard.playable{border-color:#ffd977}
+  .missioncard.playable .mstate{background:linear-gradient(180deg,#ffe1a0,#d8a94e);color:#241605;border-color:#ffd977}
+  .missioncard.playable:hover{filter:brightness(1.1)}
+  .missioncard.cleared .mstate{background:rgba(18,53,40,.75);color:#57d977;border-color:rgba(87,217,119,.65)}
+  .missioncard.locked{opacity:.58;cursor:default}
+  .lockedpreview{padding:26px 22px;border:1px dashed rgba(216,178,90,.55);border-radius:16px;background:rgba(0,0,0,.3);text-align:center;line-height:1.65;color:#e6dcc0;font-size:15px}
+  .lockedpreview b{display:block;font-size:20px;color:#ffe9b0;margin-bottom:6px;letter-spacing:1px}
+  body.compact #chapterRow{padding:6px calc(14px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));gap:8px}
+  body.compact .chapter{flex-basis:auto;padding:10px 14px;gap:11px;border-radius:13px}
+  body.compact .chapter h3{font-size:17px}
+  body.compact .chapter .chnum{font-size:10.5px}
+  body.compact .chapter .region{font-size:10.5px}
+  body.compact .chapter p{font-size:12px;line-height:1.4;margin-top:5px}
+  body.compact .chapter .focus{margin-top:6px;padding:3px 9px;font-size:10.5px}
+  body.compact #missionMain{gap:7px;padding:5px calc(14px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left))}
+  body.compact #missionHead .mhdesc{font-size:12.5px;line-height:1.4;min-width:180px}
+  body.compact .missioncard{padding:10px 13px;gap:11px;border-radius:13px}
+  body.compact .missioncard .mnum{flex-basis:34px;height:34px;font-size:15px}
+  body.compact .missioncard .mtitle{font-size:16px}
+  body.compact .missioncard .msub{font-size:10px}
+  body.compact .missioncard .melite{font-size:12px;margin-top:3px}
+  body.compact .missioncard .mrew{font-size:12px}
+  body.compact .missioncard .mstate{min-width:70px;padding:7px 10px;font-size:11px}
   /* ---------- story dialogue + missions ---------- */
   #dialogue{position:absolute;inset:0;z-index:26;display:none;overflow:hidden;background:linear-gradient(180deg,rgba(10,14,26,.38),rgba(5,4,12,.72) 62%,rgba(5,4,12,.94));cursor:pointer}
   #dialogue.on{display:block}
@@ -551,7 +681,7 @@
   #dlgSkip:hover{border-color:#ffd977}
   #hint{top:auto;bottom:calc(18px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);max-width:min(620px,72vw);text-align:center;padding:9px 20px;border-radius:999px;border:1px solid rgba(87,230,217,.55);background:rgba(8,24,30,.88);color:#dffcf2;font-size:14.5px;letter-spacing:.4px;pointer-events:none;opacity:0;transition:opacity .25s;z-index:9}
   #hint.show{opacity:1}
-  .chapter.big{flex-basis:330px}
+  .chapter.big{flex-basis:auto}
   .missionlist{display:flex;flex-direction:column;gap:8px;margin-top:4px}
   .mission{display:flex;align-items:center;gap:11px;width:100%;padding:10px 13px;border-radius:12px;border:1px solid rgba(216,178,90,.45);background:rgba(0,0,0,.32);color:#fff7e0;font-family:inherit;text-align:left;cursor:pointer}
   .mission .mnum{flex:0 0 30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid rgba(216,178,90,.65);color:#ffd977;font-weight:bold}
@@ -566,7 +696,7 @@
   body.compact #dlgBox{min-height:96px;padding:28px 22px 20px}
   body.compact #dlgText{font-size:16.5px;min-height:42px}
   body.compact .dlgport{bottom:23%;height:58%}
-  body.compact .chapter.big{flex-basis:292px}
+  body.compact .chapter.big{flex-basis:auto}
   body.compact .mission{padding:8px 11px}
   body.compact #hint{font-size:12.5px;bottom:calc(10px + env(safe-area-inset-bottom))}
   body.compact #sacGrid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
@@ -619,6 +749,7 @@
         <button class="menubtn" data-go="scrGuide"><svg viewBox="0 0 24 24" fill="none" stroke="#57e6d9" stroke-width="1.8"><path d="M12 6c-1.6-1.4-3.8-2-6.5-2v14c2.7 0 4.9.6 6.5 2 1.6-1.4 3.8-2 6.5-2V4c-2.7 0-4.9.6-6.5 2z"/><path d="M12 6v14"/></svg><span>Guide<small>Stats, elements, statuses, modes</small></span></button>
         <button class="menubtn" data-go="scrChars"><svg viewBox="0 0 24 24" fill="none" stroke="#8fd8ff" stroke-width="1.8"><circle cx="9" cy="8" r="3.4"/><path d="M3.5 20c.6-3.4 2.8-5 5.5-5s4.9 1.6 5.5 5"/><circle cx="17" cy="9.5" r="2.6"/><path d="M16 15.2c2.4.2 4 1.7 4.5 4.3"/></svg><span>Characters<small>Your roster</small></span></button>
         <button class="menubtn" data-go="scrCollection"><svg viewBox="0 0 24 24" fill="none" stroke="#ffd977" stroke-width="1.8" stroke-linejoin="round"><path d="M8 4h11v15H8z" fill="rgba(255,217,119,.14)"/><path d="M5 7v13h11"/><path d="M11 8l1.1 2.3L14.6 11l-2.5.7L11 14l-1.1-2.3L7.4 11l2.5-.7z" fill="#ffd977" stroke="none"/></svg><span>Collection<small>Every champion and card</small></span></button>
+        <button class="sealcoin" id="sealCoinHome" type="button"></button>
       </div>
     </div>
   </div>
@@ -628,6 +759,16 @@
       <div><div class="screentitle">Story</div><div class="screensub" id="storySub">The overthrow begins</div></div>
       <div class="gembox"><svg viewBox="0 0 24 24" fill="#8fd8ff"><path d="M12 2l7 7-7 13L5 9z" opacity=".9"/><path d="M5 9h14M12 2L8.5 9 12 22 15.5 9z" fill="none" stroke="#dff4ff" stroke-width="1.2"/></svg><span class="gemcount">0</span></div></div>
     <div id="chapterRow"></div>
+  </div>
+
+  <div class="screen" id="scrMissions">
+    <div class="topbar"><button class="backbtn" id="btnMissionsBack">&#8592; Chapters</button>
+      <div><div class="screentitle" id="missionChapterTitle">Chapter 1</div><div class="screensub" id="missionChapterSub">Missions</div></div>
+      <div class="gembox"><svg viewBox="0 0 24 24" fill="#8fd8ff"><path d="M12 2l7 7-7 13L5 9z" opacity=".9"/><path d="M5 9h14M12 2L8.5 9 12 22 15.5 9z" fill="none" stroke="#dff4ff" stroke-width="1.2"/></svg><span class="gemcount">0</span></div></div>
+    <div id="missionMain">
+      <div id="missionHead"><div class="mhdesc" id="missionChapterDesc"></div><div class="teamnote" id="missionTeamNote"></div></div>
+      <div id="missionList"></div>
+    </div>
   </div>
 
   <div class="screen" id="scrSummon">
@@ -643,6 +784,7 @@
           <div class="ffac">Featured 5-Star &middot; Celestials &middot; Mage</div></div>
       </div>
       <div id="summonPanel">
+        <button class="sealcoin" id="sealCoinSummon" type="button"></button>
         <div class="rates"><b>Summon rates</b><br>
           5-Star legendary &mdash; <b>3%</b> (featured Zeus boosted)<br>
           4-Star flare &mdash; <b>17%</b> &nbsp;&middot;&nbsp; 3-Star &mdash; <b>35%</b><br>2-Star &mdash; <b>25%</b> &nbsp;&middot;&nbsp; 1-Star &mdash; <b>20%</b><br>
@@ -676,7 +818,9 @@
       <div><div class="screentitle">Collection</div><div class="screensub" id="collectionSub">Every champion</div></div>
       <div class="gembox"><svg viewBox="0 0 24 24" fill="#8fd8ff"><path d="M12 2l7 7-7 13L5 9z" opacity=".9"/><path d="M5 9h14M12 2L8.5 9 12 22 15.5 9z" fill="none" stroke="#dff4ff" stroke-width="1.2"/></svg><span class="gemcount">0</span></div></div>
     <div id="collectionMain">
-      <div id="collectionSummary" aria-live="polite"></div>
+      <div id="collectionSummary" aria-live="polite"></div><button class="sealcoin" id="sealCoinCollection" type="button"></button>
+      <div id="collectionToolbar"><button id="collectionFilterBtn" type="button" aria-expanded="false" aria-controls="collectionFilterPanel"><svg viewBox="0 0 24 24" fill="none" stroke="#ffd977" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filters<span class="fcount" id="collectionFilterCount">0</span></button><span id="collectionToolbarLine"></span></div>
+      <div id="collectionFilterPanel">
       <div id="collectionControls">
         <div class="collSearchWrap">
           <svg viewBox="0 0 24 24" fill="none" stroke="#57e6d9" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
@@ -698,7 +842,9 @@
       </div>
       <div id="collectionFactionRow" aria-label="Faction filter and counts"></div>
       <div id="collectionStarRow" aria-label="Star filter and counts"></div>
+      </div>
       <div id="collectionBody">
+        <div id="collectionBackdrop"></div>
         <div id="collectionGridWrap">
           <div id="collectionResultLine"></div>
           <div id="collectionGrid"></div>
@@ -723,13 +869,22 @@
 
   <div id="reveal">
     <div id="portal"><div class="ring"></div><div class="ring r2"></div><div class="ring r3"></div></div>
-    <div id="revealCard"></div>
+    <div id="revealCaption"></div><div id="revealCard"></div>
     <div id="revealGrid"></div>
     <div id="revealBtns">
       <button class="bigbtn" id="btnRevealAgain">Summon Again</button>
       <button class="bigbtn" id="btnRevealDone" style="background:linear-gradient(180deg,#4a3678,#241845);color:#ffe9b0">Done</button>
     </div>
     <button class="backbtn" id="skipReveal">Skip &#8594;</button>
+    <div id="coinRevealCoin"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="sealGold" cx="35%" cy="28%"><stop offset="0%" stop-color="#fff6c9"/><stop offset="45%" stop-color="#ffd23e"/><stop offset="78%" stop-color="#c98f1d"/><stop offset="100%" stop-color="#7a5412"/></radialGradient></defs><circle cx="50" cy="50" r="46" fill="url(#sealGold)" stroke="#fff0b3" stroke-width="2.5"/><circle cx="50" cy="50" r="38" fill="none" stroke="#7a5412" stroke-width="2" stroke-dasharray="4 3"/><g fill="#6b470d"><circle cx="50" cy="15" r="3"/><circle cx="70.6" cy="21.7" r="3"/><circle cx="83.3" cy="39.2" r="3"/><circle cx="83.3" cy="60.8" r="3"/><circle cx="70.6" cy="78.3" r="3"/><circle cx="50" cy="85" r="3"/><circle cx="29.4" cy="78.3" r="3"/><circle cx="16.7" cy="60.8" r="3"/><circle cx="16.7" cy="39.2" r="3"/><circle cx="29.4" cy="21.7" r="3"/></g><path d="M28 64 L34 38 L45 52 L50 32 L55 52 L66 38 L72 64 Z" fill="#5e3d08" stroke="#fff0b3" stroke-width="1.6" stroke-linejoin="round"/><path d="M50 24 l2.4 5 5.4.7-4 3.7 1 5.4-4.8-2.7-4.8 2.7 1-5.4-4-3.7 5.4-.7z" fill="#fff6c9"/><rect x="30" y="67" width="40" height="5" rx="2.5" fill="#5e3d08"/></svg></div>
+  </div>
+  <div id="coinConfirm" role="dialog" aria-modal="true" aria-label="Use Seal Coin">
+    <div class="coinpanel"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="sealGold" cx="35%" cy="28%"><stop offset="0%" stop-color="#fff6c9"/><stop offset="45%" stop-color="#ffd23e"/><stop offset="78%" stop-color="#c98f1d"/><stop offset="100%" stop-color="#7a5412"/></radialGradient></defs><circle cx="50" cy="50" r="46" fill="url(#sealGold)" stroke="#fff0b3" stroke-width="2.5"/><circle cx="50" cy="50" r="38" fill="none" stroke="#7a5412" stroke-width="2" stroke-dasharray="4 3"/><g fill="#6b470d"><circle cx="50" cy="15" r="3"/><circle cx="70.6" cy="21.7" r="3"/><circle cx="83.3" cy="39.2" r="3"/><circle cx="83.3" cy="60.8" r="3"/><circle cx="70.6" cy="78.3" r="3"/><circle cx="50" cy="85" r="3"/><circle cx="29.4" cy="78.3" r="3"/><circle cx="16.7" cy="60.8" r="3"/><circle cx="16.7" cy="39.2" r="3"/><circle cx="29.4" cy="21.7" r="3"/></g><path d="M28 64 L34 38 L45 52 L50 32 L55 52 L66 38 L72 64 Z" fill="#5e3d08" stroke="#fff0b3" stroke-width="1.6" stroke-linejoin="round"/><path d="M50 24 l2.4 5 5.4.7-4 3.7 1 5.4-4.8-2.7-4.8 2.7 1-5.4-4-3.7 5.4-.7z" fill="#fff6c9"/><rect x="30" y="67" width="40" height="5" rx="2.5" fill="#5e3d08"/></svg>
+      <h2>Seal Coin</h2>
+      <p>Spend your Chapter 1 Seal Coin for one guaranteed 5-Star champion?</p>
+      <div class="odds">One-time only. Every 5-Star in the full pool has an equal 10% chance. Featured Zeus is <b>not</b> boosted on this coin. A duplicate still counts as a copy.</div>
+      <div class="coinbtns"><button class="bigbtn" id="btnCoinCancel" style="background:linear-gradient(180deg,#4a3678,#241845);color:#ffe9b0">Keep Coin</button><button class="bigbtn" id="btnCoinConfirm">Use Seal Coin</button></div>
+    </div>
   </div>
   <div id="dialogue" role="dialog" aria-label="Story dialogue">
     <div id="dlgScene"><div class="dchap" id="dlgChap">Chapter 1</div><div class="dplace" id="dlgPlace"></div></div>
@@ -5577,11 +5732,11 @@ const POOL=[
   traitText:'Hoardstorm — Ozmarath\u2019s crits Shock enemies, and he deals +3% damage for each Shocked or Bleeding enemy nearby (up to 6).'},
 ];
 const CHAPTER1_MISSIONS=[
- {n:1,title:'Riders at the Gate',sub:'Village Gate · Market Square · Forge Yard',playable:true},
- {n:2,title:'The Forge and the Well',sub:'Well Green · Forge Lane · The Wellhead',playable:true},
- {n:3,title:'Night Crossing',sub:'Dark Fields · River Ford · Far Bank',playable:true},
- {n:4,title:'Road Ambush',sub:'Sunken Road · Broken Milestones · Ambush Hollow',playable:true},
- {n:5,title:'The Watchtower',sub:'Tower Foot \u00b7 Banner Court \u00b7 Ser Isolde',playable:true}
+ {n:1,title:'Riders at the Gate',sub:'Village Gate · Market Square · Forge Yard',playable:true,elite:'Captain Bramwell'},
+ {n:2,title:'The Forge and the Well',sub:'Well Green · Forge Lane · The Wellhead',playable:true,elite:'Sergeant Maud, Forge-Breaker'},
+ {n:3,title:'Night Crossing',sub:'Dark Fields · River Ford · Far Bank',playable:true,elite:'Lieutenant Sera Vane, River Watch'},
+ {n:4,title:'Road Ambush',sub:'Sunken Road · Broken Milestones · Ambush Hollow',playable:true,elite:'Roadwarden Tamsin Cole'},
+ {n:5,title:'The Watchtower',sub:'Tower Foot \u00b7 Banner Court \u00b7 Ser Isolde',playable:true,elite:'Ser Isolde, the Oathflame — mini-boss'}
 ];
 const CHAPTERS=[
  {n:1,title:'Riders at the Gate',region:'The Kingdom',focus:'Oathbound',desc:'Oathbound riders come to your village hunting the eleventh seal of the Crown of the Eleventh Dawn. Roland and Kira say no. Five missions: gate, market, forge, and what comes after.',playable:true},
@@ -5619,6 +5774,16 @@ let progress=store.get('progress',{});
 let storyProgress=store.get('story',{cleared:{}});
 if(!storyProgress||typeof storyProgress!=='object'||!storyProgress.cleared)storyProgress={cleared:{}};
 function missionCleared(id){return !!storyProgress.cleared[id];}
+/* Seal Coin: one-time guaranteed 5-Star for first clearing Chapter 1.
+   Retroactive: an old save that already cleared Mission 5 gets it on load.
+   The stored record is the lock: once used, it can never be re-earned. */
+let sealCoin=store.get('sealCoin',null);
+if(!sealCoin||typeof sealCoin!=='object')sealCoin={earned:false,used:false,championId:null};
+sealCoin.earned=!!sealCoin.earned;sealCoin.used=!!sealCoin.used;
+if(missionCleared('ch1m5')&&!sealCoin.used)sealCoin.earned=true;
+if(sealCoin.used)sealCoin.earned=true;
+store.set('sealCoin',sealCoin);
+function sealCoinAvailable(){return sealCoin.earned&&!sealCoin.used;}
 function grantMissionRewards(mission){
   const key='ch1m'+mission;
   const first=!missionCleared(key);
@@ -5631,11 +5796,14 @@ function grantMissionRewards(mission){
     if(gained)levelUps.push(c.name+' reached level '+progOf(c).level);
   }
   gems+=gemReward;
+  let coinLine='';
+  if(mission===5&&first&&!sealCoin.used){sealCoin.earned=true;store.set('sealCoin',sealCoin);
+    coinLine='<br><b>Seal Coin earned</b><br>Use it in Summon for one guaranteed 5-Star champion.';}
   storyProgress.cleared[key]=true;
   store.set('story',storyProgress);
   saveMeta();renderStoryChapters();
   return (first?'<b>First clear rewards</b><br>':'<b>Rewards</b><br>')+
-    '+'+gemReward+' gems<br>Team +'+xp+' XP'+
+    '+'+gemReward+' gems<br>Team +'+xp+' XP'+coinLine+
     (levelUps.length?'<br>'+levelUps.join('<br>'):'');
 }
 if(!progress||typeof progress!=='object')progress={};
@@ -5695,9 +5863,10 @@ function applyAscension(c,amount){
  if(steps)applyXp(c,0);
  return steps;}
 window.__progReady=true;
-function saveMeta(){store.set('gems',gems);store.set('owned',owned);store.set('team',teamIds);store.set('copies',copies);store.set('progress',progress);store.set('story',storyProgress);
+function saveMeta(){store.set('sealCoin',sealCoin);store.set('gems',gems);store.set('owned',owned);store.set('team',teamIds);store.set('copies',copies);store.set('progress',progress);store.set('story',storyProgress);
  const tn=document.querySelector('.teamnote');if(tn)tn.textContent='Team: '+teamIds.map(id=>{const c=POOL.find(x=>x.id===id);return c?c.name:id;}).join(' + ');
- document.querySelectorAll('.gemcount').forEach(el=>el.textContent=gems.toLocaleString());}
+ document.querySelectorAll('.gemcount').forEach(el=>el.textContent=gems.toLocaleString());
+ if(typeof renderSealCoin==='function')renderSealCoin();}
 function champArt(c,useCard){
  if(useCard&&c.card)return '<img class="cardart" src="sprites/'+c.card+'-card.png" alt="'+c.name+' card art">';
  if(c.sprite)return '<img src="sprites/'+c.sprite+'-idle.png" alt="'+c.name+'">';
@@ -5711,6 +5880,8 @@ function showScreen(id){
  document.querySelectorAll('.screen').forEach(el=>el.classList.toggle('on',el.id===id));
  if(id==='scrChars')renderChars();
  if(id==='scrCollection')renderCollection();
+ if(id==='scrStory')renderStoryChapters();
+ if(id==='scrMissions')renderMissionMenu();
  saveMeta();
 }
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{audio();showScreen(b.dataset.go);}));
@@ -5729,31 +5900,97 @@ BANNERS.forEach(c=>{const b=document.createElement('button');b.className='swatch
  b.addEventListener('click',()=>{banner=c;store.set('banner',c);applyBanner();});swWrap.appendChild(b);});
 applyBanner();
 /* story chapters + Chapter 1 mission select */
+const MISSION_REWARDS={1:{gems:300,xp:140,rgems:50,rxp:40},2:{gems:350,xp:180,rgems:60,rxp:50},3:{gems:400,xp:220,rgems:70,rxp:60},4:{gems:450,xp:260,rgems:80,rxp:70},5:{gems:550,xp:320,rgems:90,rxp:80}};
+let openChapterN=1;
+function chapterClearedCount(ch){if(ch.n!==1)return 0;return CHAPTER1_MISSIONS.filter(m=>missionCleared('ch1m'+m.n)).length;}
 function renderStoryChapters(){
   const row=$('chapterRow');row.innerHTML='';
   CHAPTERS.forEach(ch=>{
-    const d=document.createElement('div');
-    d.className='chapter'+(ch.playable?' big':' locked');
+    const d=document.createElement('button');d.type='button';
+    d.className='chapter'+(ch.playable?'':' locked');
+    d.setAttribute('aria-label','Chapter '+ch.n+', '+ch.title+(ch.playable?', '+chapterClearedCount(ch)+' of '+CHAPTER1_MISSIONS.length+' missions cleared':', locked'));
     const col=FACTION_COLORS[ch.focus];
-    let html='<div class="chnum">Chapter '+ch.n+'</div><h3>'+ch.title+'</h3><div class="region">'+ch.region+'</div>'+
-      '<span class="focus" style="color:'+col+';border-color:'+col+'">'+ch.focus+'</span><p>'+ch.desc+'</p>';
-    if(ch.playable){
-      html+='<div class="teamnote">Team: '+teamIds.map(id=>{const c=POOL.find(x=>x.id===id);return c?c.name:id;}).join(' + ')+'</div><div class="missionlist">';
-      for(const m of CHAPTER1_MISSIONS){
-        const cleared=missionCleared('ch1m'+m.n);
-        const unlocked=m.playable&&(m.n===1||missionCleared('ch1m'+(m.n-1)));
-        html+='<button class="mission '+(unlocked?'playable':'locked')+(cleared?' cleared':'')+'" '+(unlocked?'data-mission="'+m.n+'"':'disabled')+'>'+
-          '<span class="mnum">'+m.n+'</span><span class="mtitle">'+m.title+'<small>'+m.sub+'</small></span>'+
-          '<span class="mstate">'+(cleared?'Cleared':unlocked?'Play':'Locked')+'</span></button>';
-      }
-      html+='</div>';
-    }else{
-      html+='<button class="lockbtn" disabled>Locked</button>';
-    }
-    d.innerHTML=html;row.appendChild(d);
+    const prog=ch.playable?chapterClearedCount(ch)+' / '+CHAPTER1_MISSIONS.length+' cleared':'Locked';
+    d.innerHTML='<div class="chmain"><div class="chnum">Chapter '+ch.n+'</div><h3>'+ch.title+'</h3><div class="region">'+ch.region+'</div>'+
+      '<span class="focus" style="color:'+col+';border-color:'+col+'">'+ch.focus+'</span><p>'+ch.desc+'</p></div>'+
+      '<div class="chside"><span class="chprog">'+prog+'</span><span class="chchev">&#8250;</span></div>';
+    d.addEventListener('click',()=>{audio();openChapter(ch.n);});
+    row.appendChild(d);
   });
-  row.querySelectorAll('[data-mission]').forEach(b=>b.addEventListener('click',()=>startGame(parseInt(b.dataset.mission,10))));
+  if($('scrMissions').classList.contains('on'))renderMissionMenu();
 }
+function openChapter(n){openChapterN=n;renderMissionMenu();showScreen('scrMissions');}
+function renderMissionMenu(){
+  const ch=CHAPTERS.find(c=>c.n===openChapterN)||CHAPTERS[0];
+  $('missionChapterTitle').textContent='Chapter '+ch.n+' · '+ch.title;
+  $('missionChapterSub').textContent=ch.region+' · '+ch.focus;
+  $('missionChapterDesc').textContent=ch.desc;
+  $('missionTeamNote').textContent='Team: '+teamIds.map(id=>{const c=POOL.find(x=>x.id===id);return c?c.name:id;}).join(' + ');
+  const list=$('missionList');list.innerHTML='';
+  if(!ch.playable){
+    list.innerHTML='<div class="lockedpreview"><b>This chapter is locked</b>'+
+      (ch.n===2?'Clear Chapter 1 and raise your banner first. The march on the chapterhouse comes next.':
+       'Your banner has not reached '+ch.region+' yet. Clear the chapters before it to unlock this road.')+
+      '<br><span style="color:#cbb27a">Focus: '+ch.focus+' · '+ch.region+'</span></div>';
+    return;
+  }
+  for(const m of CHAPTER1_MISSIONS){
+    const cleared=missionCleared('ch1m'+m.n);
+    const unlocked=m.playable&&(m.n===1||missionCleared('ch1m'+(m.n-1)));
+    const r=MISSION_REWARDS[m.n];
+    const b=document.createElement('button');b.type='button';
+    b.className='missioncard '+(unlocked?'playable':'locked')+(cleared?' cleared':'');
+    if(!unlocked)b.disabled=true;
+    b.setAttribute('aria-label','Mission '+m.n+', '+m.title+', '+(cleared?'cleared':unlocked?'playable':'locked'));
+    b.innerHTML='<span class="mnum">'+m.n+'</span><span class="mmain"><span class="mtitle">'+m.title+'</span>'+
+      '<div class="msub">'+m.sub+'</div><div class="melite">Elite: '+m.elite+'</div></span>'+
+      '<span class="mrew">'+(cleared?'Repeat: +'+r.rgems+' gems · +'+r.rxp+' XP':'First clear: +'+r.gems+' gems · +'+r.xp+' XP')+
+      (m.n===5&&!cleared?'<small>+ Seal Coin: guaranteed 5-Star</small>':cleared?'<small>First clear claimed</small>':'<small>Repeat: +'+r.rgems+' gems · +'+r.rxp+' XP</small>')+'</span>'+
+      '<span class="mstate">'+(cleared?'Cleared':unlocked?'Play':'Locked')+'</span>';
+    if(unlocked)b.addEventListener('click',()=>startGame(m.n));
+    list.appendChild(b);
+  }
+}
+$('btnMissionsBack').addEventListener('click',()=>{audio();renderStoryChapters();showScreen('scrStory');});
+/* Rotated phone: native touch scrolling dies under the 90-degree wrap transform,
+   so map physical finger movement to local scroll axes ourselves.
+   Local +y (list down) points at physical -x; local +x points at physical +y.
+   Finger moving physical right = local up = scroll the list down. */
+(function(){
+  const SEL='#collectionGrid,#collectionDetail,#collectionFactionRow,#collectionStarRow,#chapterRow,#missionList,#charGrid,#charDetail,#guideBody,#guideTabs,#menuBtns,#summonPanel,#revealGrid,#sacGrid,.card';
+  document.querySelectorAll(SEL).forEach(el=>{
+    let last=null,moved=0,vel=0,lastT=0,raf=0;
+    el.addEventListener('touchstart',e=>{
+      if(!document.body.classList.contains('rotated'))return;
+      cancelAnimationFrame(raf);
+      const t=e.touches[0];last={x:t.clientX,y:t.clientY};moved=0;vel=0;lastT=performance.now();
+    },{passive:true});
+    el.addEventListener('touchmove',e=>{
+      if(!document.body.classList.contains('rotated')||!last)return;
+      const t=e.touches[0],dx=t.clientX-last.x,dy=t.clientY-last.y;
+      last={x:t.clientX,y:t.clientY};moved+=Math.abs(dx)+Math.abs(dy);
+      const now=performance.now(),dt=Math.max(1,now-lastT);lastT=now;
+      let applied=0;
+      if(el.scrollHeight>el.clientHeight+2){el.scrollTop+=dx;applied=dx;}
+      if(el.scrollWidth>el.clientWidth+2){el.scrollLeft+=-dy;applied=applied||-dy;}
+      vel=applied/dt*16;
+      if(moved>6)e.preventDefault();
+    },{passive:false});
+    el.addEventListener('touchend',()=>{
+      if(!document.body.classList.contains('rotated'))return;
+      last=null;
+      if(Math.abs(vel)>1.5){
+        const step=()=>{vel*=0.94;
+          if(el.scrollHeight>el.clientHeight+2)el.scrollTop+=vel;
+          if(Math.abs(vel)>0.4)raf=requestAnimationFrame(step);};
+        raf=requestAnimationFrame(step);
+      }
+    },{passive:true});
+    el.addEventListener('click',e=>{
+      if(document.body.classList.contains('rotated')&&moved>14){e.stopPropagation();e.preventDefault();moved=0;}
+    },true);
+  });
+})();
 renderStoryChapters();
 /* summon */
 function rollOne(force4){
@@ -5777,6 +6014,8 @@ function doSummon(count){
  $('portal').style.display='block';$('revealCard').style.display='none';
  $('revealGrid').style.display='none';$('revealBtns').style.display='none';$('skipReveal').style.display='block';
  revealTimers.forEach(clearTimeout);revealTimers=[];
+ $('coinRevealCoin').classList.remove('on');$('revealCaption').style.display='none';
+ $('btnRevealAgain').style.display='';
  const show=()=>{
    $('portal').style.display='none';$('skipReveal').style.display='none';
    if(count===1){const rc=$('revealCard');rc.innerHTML=champCard(pulls[0]);rc.style.display='block';}
@@ -5786,6 +6025,66 @@ function doSummon(count){
  revealTimers.push(setTimeout(show,1500));
  $('skipReveal').onclick=()=>{revealTimers.forEach(clearTimeout);show();};
 }
+/* ---------- Seal Coin ---------- */
+const SEAL_COIN_SVG='<svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="sealGold" cx="35%" cy="28%"><stop offset="0%" stop-color="#fff6c9"/><stop offset="45%" stop-color="#ffd23e"/><stop offset="78%" stop-color="#c98f1d"/><stop offset="100%" stop-color="#7a5412"/></radialGradient></defs><circle cx="50" cy="50" r="46" fill="url(#sealGold)" stroke="#fff0b3" stroke-width="2.5"/><circle cx="50" cy="50" r="38" fill="none" stroke="#7a5412" stroke-width="2" stroke-dasharray="4 3"/><g fill="#6b470d"><circle cx="50" cy="15" r="3"/><circle cx="70.6" cy="21.7" r="3"/><circle cx="83.3" cy="39.2" r="3"/><circle cx="83.3" cy="60.8" r="3"/><circle cx="70.6" cy="78.3" r="3"/><circle cx="50" cy="85" r="3"/><circle cx="29.4" cy="78.3" r="3"/><circle cx="16.7" cy="60.8" r="3"/><circle cx="16.7" cy="39.2" r="3"/><circle cx="29.4" cy="21.7" r="3"/></g><path d="M28 64 L34 38 L45 52 L50 32 L55 52 L66 38 L72 64 Z" fill="#5e3d08" stroke="#fff0b3" stroke-width="1.6" stroke-linejoin="round"/><path d="M50 24 l2.4 5 5.4.7-4 3.7 1 5.4-4.8-2.7-4.8 2.7 1-5.4-4-3.7 5.4-.7z" fill="#fff6c9"/><rect x="30" y="67" width="40" height="5" rx="2.5" fill="#5e3d08"/></svg>';
+function sealCoinHtml(context){
+  const svg=SEAL_COIN_SVG.split('sealGold').join('sealGold-'+context);
+  if(sealCoinAvailable())return svg+'<span><b>Seal Coin</b><small>'+(context==='sealCoinHome'?'One guaranteed 5-Star champion.':'Chapter 1 reward: one guaranteed 5-Star champion from the full pool. Equal 10% each, no featured boost.')+'</small></span><span class="coinstate">Use Coin</span>';
+  if(sealCoin.used){const c=POOL.find(x=>x.id===sealCoin.championId);
+    return svg+'<span><b>Seal Coin Used</b><small>'+(c?'Your guaranteed 5-Star was '+c.name+'.':'Your guaranteed 5-Star has been claimed.')+'</small></span><span class="coinstate">Claimed</span>';}
+  return svg+'<span><b>Seal Coin</b><small>'+(context==='sealCoinHome'?'Clear Chapter 1 to earn a guaranteed 5-Star.':'Clear Chapter 1 Mission 5, The Watchtower, to earn one guaranteed 5-Star summon.')+'</small></span><span class="coinstate">Locked</span>';
+}
+function renderSealCoin(){
+  for(const id of['sealCoinHome','sealCoinSummon','sealCoinCollection']){
+    const el=$(id);if(!el)continue;
+    el.innerHTML=sealCoinHtml(id);
+    el.classList.toggle('used',sealCoin.used);
+    el.classList.toggle('locked',!sealCoin.earned&&!sealCoin.used);
+    el.setAttribute('aria-label',sealCoinAvailable()?'Use Seal Coin for a guaranteed 5-Star summon':sealCoin.used?'Seal Coin already used':'Seal Coin locked until Chapter 1 is cleared');
+  }
+  const summonBtn=$('btnSummon1');
+  if(summonBtn&&sealCoinAvailable())$('summonMsg').textContent='';
+}
+function openSealCoin(){
+  audio();
+  if(sealCoinAvailable()){$('coinConfirm').classList.add('on');return;}
+  showScreen('scrSummon');
+  $('summonMsg').textContent=sealCoin.used?'Your Seal Coin has already been used.':'Clear Chapter 1 Mission 5 to earn the Seal Coin.';
+}
+function useSealCoin(){
+  if(!sealCoinAvailable())return false;
+  const pool=POOL.filter(c=>c.stars===5);
+  const pull=pool[Math.floor(Math.random()*pool.length)];
+  /* Spend first and save immediately: closing mid-reveal cannot duplicate it. */
+  sealCoin.used=true;sealCoin.earned=true;sealCoin.championId=pull.id;
+  if(!owned.includes(pull.id))owned.push(pull.id);
+  copies[pull.id]=(copies[pull.id]||0)+1;progOf(pull);
+  $('coinConfirm').classList.remove('on');
+  saveMeta();renderSealCoin();audio();SFX.boss&&SFX.boss();
+  const rv=$('reveal');rv.classList.add('on');
+  $('portal').style.display='block';$('revealCard').style.display='none';
+  $('revealGrid').style.display='none';$('revealBtns').style.display='none';$('skipReveal').style.display='block';
+  const coin=$('coinRevealCoin');coin.classList.remove('on');void coin.offsetWidth;coin.classList.add('on');
+  revealTimers.forEach(clearTimeout);revealTimers=[];
+  let shown=false;
+  const show=()=>{if(shown)return;shown=true;
+    $('portal').style.display='none';$('skipReveal').style.display='none';coin.classList.remove('on');
+    const cap=$('revealCaption');cap.textContent='Seal Coin · Guaranteed 5-Star';cap.style.display='block';
+    const rc=$('revealCard');rc.innerHTML=champCard(pull);rc.style.display='block';
+    $('btnRevealAgain').style.display='none';
+    $('revealBtns').style.display='flex';
+  };
+  revealTimers.push(setTimeout(show,1600));
+  $('skipReveal').onclick=()=>{revealTimers.forEach(clearTimeout);show();};
+  return pull;
+}
+for(const id of['sealCoinHome','sealCoinSummon','sealCoinCollection']){
+  const el=$(id);if(el)el.addEventListener('click',openSealCoin);
+}
+$('btnCoinCancel').addEventListener('click',()=>$('coinConfirm').classList.remove('on'));
+$('coinConfirm').addEventListener('click',e=>{if(e.target.id==='coinConfirm')$('coinConfirm').classList.remove('on');});
+$('btnCoinConfirm').addEventListener('click',useSealCoin);
+renderSealCoin();
 $('btnSummon1').addEventListener('click',()=>doSummon(1));
 $('btnSummon10').addEventListener('click',()=>doSummon(10));
 $('btnRevealDone').addEventListener('click',()=>$('reveal').classList.remove('on'));
@@ -5979,7 +6278,12 @@ $('sacConfirm').addEventListener('click',confirmSacrifice);
 
 
 /* collection: every champion, owned and not owned */
-let collectionState={search:'',owned:'all',faction:'all',stars:'all',sort:'stars-desc',selectedId:null};
+let collectionState={search:'',owned:'all',faction:'all',stars:'all',sort:'stars-desc',selectedId:null,detailOpen:false,filtersOpen:false};
+function collectionActiveFilters(){let n=0;if(collectionState.search.trim())n++;if(collectionState.owned!=='all')n++;if(collectionState.faction!=='all')n++;if(collectionState.stars!=='all')n++;return n;}
+function collectionSyncChrome(){const scr=$('scrCollection');if(scr)scr.classList.toggle('detail-open',!!collectionState.detailOpen);
+ const panel=$('collectionFilterPanel'),btn=$('collectionFilterBtn');
+ if(panel)panel.classList.toggle('open',!!collectionState.filtersOpen);
+ if(btn){btn.setAttribute('aria-expanded',collectionState.filtersOpen?'true':'false');const n=collectionActiveFilters();btn.classList.toggle('hasactive',n>0);$('collectionFilterCount').textContent=n;}}
 const COLLECTION_FACTIONS=['Celestials','Oathbound','Night Veil','Orcs','Demon Spawn','Devils','Gravebound','Thorn Court','Stoneforged','Wyrmblood'];
 function collectionOwned(c){return owned.includes(c.id);}
 function collectionEsc(v){return String(v==null?'':v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
@@ -6045,14 +6349,18 @@ function renderCollection(){
 
   const list=collectionFiltered();
   if(!list.some(c=>c.id===collectionState.selectedId))collectionState.selectedId=list.length?list[0].id:null;
-  $('collectionResultLine').textContent='Showing '+list.length+' of '+total+' champions'+
+  const resultText='Showing '+list.length+' of '+total+' champions'+
     (collectionState.faction!=='all'?' · '+collectionState.faction:'')+
     (collectionState.stars!=='all'?' · '+collectionState.stars+'-Star':'')+
     (collectionState.owned==='owned'?' · Owned':collectionState.owned==='locked'?' · Not Owned':'');
+  $('collectionResultLine').textContent=resultText;
+  const tl=$('collectionToolbarLine');if(tl)tl.textContent=resultText;
+  collectionSyncChrome();
   const grid=$('collectionGrid');grid.innerHTML='';
   if(!list.length){
     grid.innerHTML='<div class="collEmpty"><b>No champions match</b>Try clearing the search or choosing a different faction, star level, or owned filter.</div>';
     $('collectionDetail').innerHTML='<div class="detailBody"><p class="detailRole">No champion is selected because the current filters match nobody.</p></div>';
+    collectionState.detailOpen=false;collectionSyncChrome();
     return;
   }
   list.forEach(c=>{
@@ -6071,7 +6379,7 @@ function renderCollection(){
       '<div class="cfac">'+collectionEsc(c.faction)+(c.element?' · '+collectionEsc(c.element):'')+(c.roleName?' · '+collectionEsc(c.roleName):'')+'</div>'+
       (isOwned?'<div class="ownedLine">Level '+pr.level+(teamIds.includes(c.id)?' · Team Slot '+(teamIds.indexOf(c.id)+1):'')+'</div>'
               :'<div class="lockedLine">Summon to unlock</div>')+'</div>';
-    b.addEventListener('click',()=>{collectionState.selectedId=c.id;renderCollection();});
+    b.addEventListener('click',()=>{collectionState.selectedId=c.id;if(document.body.classList.contains('compact'))collectionState.detailOpen=true;renderCollection();});
     grid.appendChild(b);
   });
   renderCollectionDetail(POOL.find(c=>c.id===collectionState.selectedId));
@@ -6083,7 +6391,7 @@ function renderCollectionDetail(c){
   const st=statsAt(c,shownLevel);
   box.className=isOwned?'':'lockedDetail';
   const chip=(label,val)=>'<div class="statchip"><span>'+label+'</span><b>'+Number(val).toLocaleString()+'</b></div>';
-  let detail='<div class="detailHero">'+champArt(c,true)+
+  let detail='<button class="collDetailClose" id="btnCollectionClose" aria-label="Close champion detail">&#10005;</button><div class="detailHero">'+champArt(c,true)+
     '<button class="fullcardbtn" id="btnCollectionFullCard" aria-label="View full card art for '+collectionEsc(c.name)+'"><svg viewBox="0 0 24 24" fill="none" stroke="#ffd977" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>View Full Card</button>'+
     '<div class="detailLevel">'+(isOwned?'Lv '+pr.level:'Not Owned')+'</div>'+
     '<div class="detailShade"><h3>'+collectionEsc(c.name)+'</h3>'+starsRow(es)+
@@ -6113,6 +6421,10 @@ function renderCollectionDetail(c){
 document.querySelectorAll('#collectionOwnedSeg button').forEach(b=>b.addEventListener('click',()=>{collectionState.owned=b.dataset.owned;renderCollection();}));
 $('collectionSearch').addEventListener('input',e=>{collectionState.search=e.target.value;renderCollection();});
 $('collectionSort').addEventListener('change',e=>{collectionState.sort=e.target.value;renderCollection();});
+$('collectionFilterBtn').addEventListener('click',()=>{collectionState.filtersOpen=!collectionState.filtersOpen;collectionSyncChrome();});
+$('collectionBackdrop').addEventListener('click',()=>{collectionState.detailOpen=false;collectionSyncChrome();});
+document.addEventListener('click',e=>{if(e.target&&e.target.id==='btnCollectionClose'){collectionState.detailOpen=false;collectionSyncChrome();}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('scrCollection').classList.contains('on')){collectionState.detailOpen=false;collectionState.filtersOpen=false;collectionSyncChrome();}});
 
 $('btnEndHome').addEventListener('click',()=>{$('endcard').style.display='none';G.running=false;showScreen('scrHome');});
 saveMeta();renderChars();
@@ -6251,6 +6563,7 @@ const GUIDE=[
   body:()=>'<div class="ggrid">'+
    gcard('gem','#ffd23e','The Rates','5-Star legendary: 3%. 4-Star: 17%. 3-Star: 35%. 2-Star: 25%. 1-Star: 20%. 5-Stars are very rare, which is why pulling one feels huge.')+
    gcard('star','#e9b8ff','Featured Banner','The featured 5-Star on the banner has a boosted chance inside that 3%. The rest of the pool is still there at a smaller chance.')+
+   gcard('burst','#ffd23e','Chapter 1 Seal Coin','First clearing Chapter 1 Mission 5 earns one Seal Coin. Spend it in Summon for one guaranteed 5-Star champion. Every 5-Star in the full pool has an equal 10% chance, featured Zeus is not boosted on the coin, and the coin can only be used once.')+
    gcard('burst','#8fd8ff','Summon x10 Guarantee','A ten-summon guarantees at least one 4-Star or better champion, so a big pull is never all filler.')+
    gcard('map','#9be15d','The Growing Roster','Every champion in the pool can be drawn on any summon. New champions join the pool as their factions are built, and claiming territory in the story never locks or unlocks the summon pool.')+
    gcard('up','#c77dff','Duplicates','Duplicates are useful, not wasted. Sacrifice unwanted champions to fill a 4-Star\u2019s ascension gauge, and an exact 5-Star duplicate promotes a level 80 champion to 6-Star.')+
@@ -6287,7 +6600,7 @@ const guideSearchEl=$('guideSearch');
 if(guideSearchEl)guideSearchEl.addEventListener('input',renderGuide);
 renderGuide();
 
-window.__factions={get G(){return G},startGame,spawnStage,checkStageClear,makeEnemy,playDialogue,finishDialogue,advanceDialogue,get storyProgress(){return storyProgress},normalAttack,ability,special,dodge,switchHero,damageEnemy,showScreen,doSummon,get owned(){return owned},get gems(){return gems},get team(){return teamIds},setTeam(ids){teamIds=ids.slice(0,3);saveMeta();},POOL,HERO_DEFS,rollOne,renderChars,champCard,applyPoison,get copies(){return copies},get progress(){return progress},progOf,effStars,levelCap,statsAt,applyXp,applyAscension,promoteSix,assignSlot,openSacrifice,confirmSacrifice,get sacPicks(){return sacPicks},setSacPick(id,n){sacPicks[id]=n;renderSacGrid();},enemyDmg,spawnMoths,spawnBrood,spawnThralls,spawnHorde,killMinion,damageHero,renderGuide,GUIDE,renderCollection,collectionFiltered,get collectionState(){return collectionState}};/*__END__*/
+window.__factions={get G(){return G},startGame,spawnStage,checkStageClear,makeEnemy,playDialogue,finishDialogue,advanceDialogue,get storyProgress(){return storyProgress},normalAttack,ability,special,dodge,switchHero,damageEnemy,showScreen,doSummon,get owned(){return owned},get gems(){return gems},get team(){return teamIds},setTeam(ids){teamIds=ids.slice(0,3);saveMeta();},POOL,HERO_DEFS,rollOne,renderChars,champCard,applyPoison,get copies(){return copies},get progress(){return progress},progOf,effStars,levelCap,statsAt,applyXp,applyAscension,promoteSix,assignSlot,openSacrifice,confirmSacrifice,get sacPicks(){return sacPicks},setSacPick(id,n){sacPicks[id]=n;renderSacGrid();},enemyDmg,spawnMoths,spawnBrood,spawnThralls,spawnHorde,killMinion,damageHero,renderGuide,GUIDE,renderCollection,collectionFiltered,useSealCoin,openSealCoin,renderSealCoin,sealCoinAvailable,get sealCoin(){return sealCoin},get collectionState(){return collectionState}};/*__END__*/
 </script>
 </body>
 </html>
