@@ -316,9 +316,9 @@
   body.compact #homeHeroes img{height:82%;max-width:62%;object-fit:contain}
   body.compact #homeKira{height:74%!important}
   body.compact .herocap{font-size:10px;padding:3px 8px}
-  body.compact #menuBtns{gap:7px}
-  body.compact .menubtn{padding:8px 14px;font-size:15.5px;letter-spacing:2px;gap:10px;border-radius:12px}
-  body.compact .menubtn svg{width:22px;height:22px;flex-basis:22px}
+  body.compact #menuBtns{gap:6px}
+  body.compact .menubtn{padding:6px 13px;font-size:14.5px;letter-spacing:2px;gap:9px;border-radius:12px}
+  body.compact .menubtn svg{width:20px;height:20px;flex-basis:20px}
   body.compact .menubtn small{font-size:9.5px;margin-top:1px}
   body.compact .portrait{width:112px;padding:4px 6px 5px}
   body.compact .face{width:27px;height:27px;flex-basis:27px}
@@ -457,6 +457,80 @@
   body.compact .statchip{padding:6px 9px;font-size:12px}
   body.compact .kitline{font-size:12.5px;padding:8px 10px}
   body.compact .sacPanel{padding:13px}
+
+  /* ---------- collection ---------- */
+  #collectionMain{position:relative;flex:1;display:flex;flex-direction:column;gap:9px;padding:8px 22px 16px;z-index:2;min-height:0}
+  #collectionSummary{display:flex;align-items:center;gap:14px;padding:9px 14px;border:1px solid rgba(216,178,90,.48);border-radius:14px;background:linear-gradient(160deg,rgba(40,28,72,.92),rgba(12,9,26,.95))}
+  .collBigCount{font-size:25px;line-height:1;color:#ffe9b0;white-space:nowrap}.collBigCount small{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:#cbb27a}
+  .collProgress{flex:1;min-width:90px}.collProgressTop{display:flex;justify-content:space-between;gap:10px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#cbb27a;margin-bottom:5px}
+  .collTrack{height:10px;border-radius:99px;background:rgba(255,255,255,.09);border:1px solid rgba(216,178,90,.42);overflow:hidden}.collFill{height:100%;background:linear-gradient(90deg,#57e6d9,#ffd977);border-radius:99px;transition:width .3s ease}
+  #collectionControls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .collSearchWrap{position:relative;flex:1 1 210px;max-width:340px}.collSearchWrap svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:17px;height:17px;pointer-events:none}
+  #collectionSearch{width:100%;padding:9px 13px 9px 36px;font-family:inherit;font-size:14px;color:#fff7e0;background:rgba(0,0,0,.45);border:1px solid rgba(87,230,217,.5);border-radius:999px;outline:none}
+  #collectionSearch:focus{border-color:#57e6d9;box-shadow:0 0 14px rgba(87,230,217,.3)}#collectionSearch::placeholder{color:#9a8ab8}
+  .collSeg{display:flex;padding:3px;border:1px solid rgba(216,178,90,.48);border-radius:999px;background:rgba(0,0,0,.38)}
+  .collSeg button,.collChip,.collSelect{font-family:inherit;color:#e6dcc0;background:transparent;border:0;cursor:pointer}
+  .collSeg button{padding:7px 12px;border-radius:999px;font-size:12.5px;letter-spacing:.6px;white-space:nowrap}
+  .collSeg button.sel{background:linear-gradient(180deg,#ffe1a0,#d8a94e);color:#241605;font-weight:bold}
+  .collSelect{padding:9px 30px 9px 13px;border:1px solid rgba(216,178,90,.48);border-radius:999px;background:rgba(16,12,30,.92);font-size:13px;outline:none}
+  .collSelect:focus{border-color:#ffd977}.collSelect option{background:#17102c;color:#fff7e0}
+  #collectionFactionRow,#collectionStarRow{display:flex;gap:7px;overflow-x:auto;overflow-y:hidden;padding:1px 1px 5px;touch-action:pan-x;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+  .collChip{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border:1px solid rgba(216,178,90,.42);border-radius:999px;background:linear-gradient(160deg,rgba(40,28,72,.9),rgba(14,10,30,.94));font-size:12.5px;white-space:nowrap}
+  .collChip .dot{width:9px;height:9px;border-radius:50%;background:var(--fc,#ffd977);box-shadow:0 0 8px var(--fc,#ffd977)}
+  .collChip .cnt{font-size:11px;color:#cbb27a}.collChip.sel{border-color:#ffd977;color:#ffe9b0;background:linear-gradient(160deg,rgba(122,84,26,.95),rgba(44,30,10,.96));box-shadow:0 0 14px rgba(255,217,119,.24)}
+  .collChip.sel .cnt{color:#ffe9b0}.collChip .starsMini{color:#ffd23e;letter-spacing:1px}
+  #collectionBody{flex:1;display:flex;gap:14px;min-height:0}
+  #collectionGridWrap{flex:1.65;display:flex;flex-direction:column;min-width:0;min-height:0}
+  #collectionResultLine{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#cbb27a;margin:0 2px 7px}
+  #collectionGrid{flex:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(142px,1fr));grid-auto-rows:max-content;align-items:start;gap:11px;overflow-y:auto;overflow-x:hidden;padding:2px 5px 8px 2px;touch-action:pan-y;align-content:start;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:thin}
+  #collectionGrid::-webkit-scrollbar,#collectionDetail::-webkit-scrollbar,#collectionFactionRow::-webkit-scrollbar,#collectionStarRow::-webkit-scrollbar{height:7px;width:8px}
+  #collectionGrid::-webkit-scrollbar-thumb,#collectionDetail::-webkit-scrollbar-thumb,#collectionFactionRow::-webkit-scrollbar-thumb,#collectionStarRow::-webkit-scrollbar-thumb{background:rgba(216,178,90,.45);border-radius:99px}
+  .collCard{position:relative;padding:0;overflow:hidden;text-align:left;border-radius:15px;border:2px solid;background:linear-gradient(170deg,rgba(40,28,72,.96),rgba(12,9,26,.98));color:#fff7e0;font-family:inherit;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.42);transition:transform .13s,box-shadow .13s,border-color .13s}
+  .collCard:hover{transform:translateY(-3px);box-shadow:0 15px 30px rgba(0,0,0,.55)}
+  .collCard.sel{outline:2px solid #ffe9b0;outline-offset:1px}
+  .collArt{position:relative;height:154px;overflow:hidden;background:#17102c}
+  .collArt img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+  .collCard.locked .collArt img{filter:grayscale(.48) brightness(.8) contrast(.96)}
+  .collCard.locked{border-color:rgba(150,140,160,.62)!important}
+  .collShade{position:absolute;inset:auto 0 0 0;height:58%;background:linear-gradient(180deg,transparent,rgba(5,3,12,.88));pointer-events:none}
+  .collStatus{position:absolute;top:8px;left:8px;z-index:2;display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border-radius:999px;background:rgba(5,3,12,.78);border:1px solid rgba(87,217,119,.72);color:#c8ffe9;font-size:10.5px;letter-spacing:1px;text-transform:uppercase;backdrop-filter:blur(2px)}
+  .collStatus svg{width:12px;height:12px;flex:0 0 12px}
+  .collCard.locked .collStatus{border-color:rgba(216,178,90,.72);color:#ffe9b0}
+  .collCopies{position:absolute;top:8px;right:8px;z-index:2;padding:5px 8px;border-radius:999px;background:rgba(5,3,12,.78);border:1px solid rgba(233,184,255,.65);color:#f3d8ff;font-size:11px}
+  .collMeta{padding:9px 11px 11px}.collMeta .starrow{font-size:13px;letter-spacing:2px;line-height:1.1}
+  .collMeta h4{margin:3px 0 2px;font-size:15.5px;line-height:1.14;color:#fff7e0;min-height:35px}
+  .collMeta .cfac{font-size:9.5px;letter-spacing:1.55px;text-transform:uppercase;color:#cbb27a;line-height:1.35}
+  .collMeta .ownedLine{margin-top:6px;font-size:11.5px;color:#a8fff2}.collMeta .lockedLine{margin-top:6px;font-size:11.5px;color:#d8c9a3}
+  #collectionDetail{flex:1;min-width:292px;max-width:430px;overflow-y:auto;overflow-x:hidden;border-radius:18px;border:1px solid rgba(216,178,90,.55);background:linear-gradient(170deg,rgba(34,24,62,.96),rgba(12,9,26,.97));touch-action:pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:thin}
+  #collectionDetail .detailHero{height:clamp(220px,42%,340px)}
+  #collectionDetail.lockedDetail .detailHero img.cardart{filter:grayscale(.42) brightness(.84)}
+  #collectionDetail .detailHero img.cardart{object-position:center 18%}
+  .collArt img{object-position:center 12%}
+  .collDetailStatus{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border-radius:999px;border:1px solid rgba(87,217,119,.65);background:rgba(18,53,40,.55);color:#c8ffe9;font-size:12.5px;letter-spacing:.7px;text-transform:uppercase}
+  .collDetailStatus svg{width:15px;height:15px}.collDetailStatus.locked{border-color:rgba(216,178,90,.72);background:rgba(90,64,16,.38);color:#ffe9b0}
+  .collEmpty{grid-column:1/-1;padding:34px 18px;text-align:center;border:1px dashed rgba(216,178,90,.5);border-radius:16px;color:#d8c9a3;background:rgba(0,0,0,.24);line-height:1.6}
+  .collEmpty b{display:block;font-size:19px;color:#ffe9b0;margin-bottom:5px}
+  body.compact #collectionMain{gap:6px;padding:5px calc(14px + env(safe-area-inset-right)) calc(9px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left))}
+  body.compact #collectionSummary{padding:6px 10px;gap:10px}.collBigCount{font-size:21px}
+  body.compact #collectionControls{gap:6px;flex-wrap:nowrap}
+  body.compact .collSearchWrap{flex-basis:180px;min-width:132px}
+  body.compact #collectionSearch{padding-top:7px;padding-bottom:7px;font-size:13px}
+  body.compact .collSeg button{padding:6px 9px;font-size:11.5px}
+  body.compact .collSelect{padding:7px 24px 7px 10px;font-size:12px;max-width:154px}
+  body.compact #collectionFactionRow,body.compact #collectionStarRow{padding-bottom:3px}
+  body.compact .collChip{padding:4px 8px;font-size:11px}
+  body.compact #collectionBody{gap:10px}
+  body.compact #collectionGrid{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+  body.compact .collArt{height:94px}
+  body.compact .collMeta{padding:7px 9px 9px}.collMeta h4{font-size:13.5px;min-height:31px}
+  body.compact #collectionDetail{min-width:252px;max-width:330px}
+  body.compact #collectionDetail .detailHero{height:148px}
+  body.compact #collectionResultLine{font-size:10.5px;margin-bottom:4px}
+  @media (max-width:760px){
+    #collectionBody{flex-direction:column}
+    #collectionDetail{flex:0 0 42%;max-width:none;min-width:0}
+    #collectionGridWrap{flex:1}
+  }
   /* ---------- story dialogue + missions ---------- */
   #dialogue{position:absolute;inset:0;z-index:26;display:none;overflow:hidden;background:linear-gradient(180deg,rgba(10,14,26,.38),rgba(5,4,12,.72) 62%,rgba(5,4,12,.94));cursor:pointer}
   #dialogue.on{display:block}
@@ -544,6 +618,7 @@
         <button class="menubtn" data-go="scrPvp"><svg viewBox="0 0 24 24" fill="none" stroke="#ffb3c8" stroke-width="1.8"><path d="M5 3l11 11M19 3L8 14"/><path d="M4 15l5 5M20 15l-5 5"/><circle cx="4.5" cy="19.5" r="1.6"/><circle cx="19.5" cy="19.5" r="1.6"/></svg><span>PvP<small>Faction war raids</small></span></button>
         <button class="menubtn" data-go="scrGuide"><svg viewBox="0 0 24 24" fill="none" stroke="#57e6d9" stroke-width="1.8"><path d="M12 6c-1.6-1.4-3.8-2-6.5-2v14c2.7 0 4.9.6 6.5 2 1.6-1.4 3.8-2 6.5-2V4c-2.7 0-4.9.6-6.5 2z"/><path d="M12 6v14"/></svg><span>Guide<small>Stats, elements, statuses, modes</small></span></button>
         <button class="menubtn" data-go="scrChars"><svg viewBox="0 0 24 24" fill="none" stroke="#8fd8ff" stroke-width="1.8"><circle cx="9" cy="8" r="3.4"/><path d="M3.5 20c.6-3.4 2.8-5 5.5-5s4.9 1.6 5.5 5"/><circle cx="17" cy="9.5" r="2.6"/><path d="M16 15.2c2.4.2 4 1.7 4.5 4.3"/></svg><span>Characters<small>Your roster</small></span></button>
+        <button class="menubtn" data-go="scrCollection"><svg viewBox="0 0 24 24" fill="none" stroke="#ffd977" stroke-width="1.8" stroke-linejoin="round"><path d="M8 4h11v15H8z" fill="rgba(255,217,119,.14)"/><path d="M5 7v13h11"/><path d="M11 8l1.1 2.3L14.6 11l-2.5.7L11 14l-1.1-2.3L7.4 11l2.5-.7z" fill="#ffd977" stroke="none"/></svg><span>Collection<small>Every champion and card</small></span></button>
       </div>
     </div>
   </div>
@@ -593,6 +668,44 @@
     <div id="charMain"><div id="charGrid"></div><div id="charDetail"></div></div>
     <div id="sacOverlay"><div class="sacPanel"><h3 id="sacTitle">Sacrifice</h3><div class="sacSub" id="sacSub"></div><div id="sacGrid"></div><div class="sacFoot"><div id="sacSummary"></div><button class="backbtn" id="sacCancel">Cancel</button><button class="teambtn" id="sacConfirm">Confirm</button></div></div></div>
     <div id="fullCardOverlay" role="dialog" aria-modal="true" aria-label="Full card art"><button id="fullCardClose" aria-label="Close full card art">&#10005;</button><div class="fullcardwrap" id="fullCardWrap"></div></div>
+  </div>
+
+
+  <div class="screen" id="scrCollection">
+    <div class="topbar"><button class="backbtn" data-go="scrHome">&#8592; Home</button>
+      <div><div class="screentitle">Collection</div><div class="screensub" id="collectionSub">Every champion</div></div>
+      <div class="gembox"><svg viewBox="0 0 24 24" fill="#8fd8ff"><path d="M12 2l7 7-7 13L5 9z" opacity=".9"/><path d="M5 9h14M12 2L8.5 9 12 22 15.5 9z" fill="none" stroke="#dff4ff" stroke-width="1.2"/></svg><span class="gemcount">0</span></div></div>
+    <div id="collectionMain">
+      <div id="collectionSummary" aria-live="polite"></div>
+      <div id="collectionControls">
+        <div class="collSearchWrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#57e6d9" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+          <input id="collectionSearch" type="search" placeholder="Search name, faction, element, role..." autocomplete="off" aria-label="Search collection">
+        </div>
+        <div class="collSeg" id="collectionOwnedSeg" role="group" aria-label="Owned filter">
+          <button type="button" data-owned="all" class="sel">All</button>
+          <button type="button" data-owned="owned">Owned</button>
+          <button type="button" data-owned="locked">Not Owned</button>
+        </div>
+        <select class="collSelect" id="collectionSort" aria-label="Sort collection">
+          <option value="stars-desc">Sort: Highest stars</option>
+          <option value="stars-asc">Sort: Lowest stars</option>
+          <option value="name">Sort: Name</option>
+          <option value="faction">Sort: Faction</option>
+          <option value="owned">Sort: Owned first</option>
+          <option value="locked">Sort: Not owned first</option>
+        </select>
+      </div>
+      <div id="collectionFactionRow" aria-label="Faction filter and counts"></div>
+      <div id="collectionStarRow" aria-label="Star filter and counts"></div>
+      <div id="collectionBody">
+        <div id="collectionGridWrap">
+          <div id="collectionResultLine"></div>
+          <div id="collectionGrid"></div>
+        </div>
+        <div id="collectionDetail"></div>
+      </div>
+    </div>
   </div>
 
   <div class="screen" id="scrGuide">
@@ -5597,6 +5710,7 @@ function champCard(c){const es=effStars(c);return '<div class="champcard r'+Math
 function showScreen(id){
  document.querySelectorAll('.screen').forEach(el=>el.classList.toggle('on',el.id===id));
  if(id==='scrChars')renderChars();
+ if(id==='scrCollection')renderCollection();
  saveMeta();
 }
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{audio();showScreen(b.dataset.go);}));
@@ -5775,6 +5889,7 @@ function promoteSix(c){
 }
 
 function openFullCard(c){
+ const overlay=$('fullCardOverlay');if(overlay.parentElement!==$('wrap'))$('wrap').appendChild(overlay);
  const es=effStars(c);
  let art;
  if(c.card)art=champArt(c,true);
@@ -5861,6 +5976,143 @@ function renderChars(){
 }
 $('sacCancel').addEventListener('click',()=>{$('sacOverlay').classList.remove('on');sacTarget=null;sacPicks={};});
 $('sacConfirm').addEventListener('click',confirmSacrifice);
+
+
+/* collection: every champion, owned and not owned */
+let collectionState={search:'',owned:'all',faction:'all',stars:'all',sort:'stars-desc',selectedId:null};
+const COLLECTION_FACTIONS=['Celestials','Oathbound','Night Veil','Orcs','Demon Spawn','Devils','Gravebound','Thorn Court','Stoneforged','Wyrmblood'];
+function collectionOwned(c){return owned.includes(c.id);}
+function collectionEsc(v){return String(v==null?'':v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+function collectionLockIcon(){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.5" fill="currentColor" stroke="none"/></svg>';}
+function collectionCheckIcon(){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>';}
+function collectionFiltered(){
+  const q=collectionState.search.trim().toLowerCase();
+  let list=POOL.filter(c=>{
+    const isOwned=collectionOwned(c);
+    if(collectionState.owned==='owned'&&!isOwned)return false;
+    if(collectionState.owned==='locked'&&isOwned)return false;
+    if(collectionState.faction!=='all'&&c.faction!==collectionState.faction)return false;
+    if(collectionState.stars!=='all'&&c.stars!==Number(collectionState.stars))return false;
+    if(q){
+      const hay=(c.name+' '+c.faction+' '+(c.element||'')+' '+(c.roleName||'')+' '+c.stars+' star').toLowerCase();
+      if(!hay.includes(q))return false;
+    }
+    return true;
+  });
+  const byName=(a,b)=>a.name.localeCompare(b.name);
+  const factionOrder=f=>{const i=COLLECTION_FACTIONS.indexOf(f);return i<0?99:i;};
+  list.sort((a,b)=>{
+    if(collectionState.sort==='stars-asc')return a.stars-b.stars||factionOrder(a.faction)-factionOrder(b.faction)||byName(a,b);
+    if(collectionState.sort==='name')return byName(a,b);
+    if(collectionState.sort==='faction')return factionOrder(a.faction)-factionOrder(b.faction)||b.stars-a.stars||byName(a,b);
+    if(collectionState.sort==='owned')return Number(collectionOwned(b))-Number(collectionOwned(a))||b.stars-a.stars||byName(a,b);
+    if(collectionState.sort==='locked')return Number(collectionOwned(a))-Number(collectionOwned(b))||b.stars-a.stars||byName(a,b);
+    return b.stars-a.stars||factionOrder(a.faction)-factionOrder(b.faction)||byName(a,b);
+  });
+  return list;
+}
+function renderCollection(){
+  const total=POOL.length;
+  const ownedCount=POOL.filter(collectionOwned).length;
+  const pct=total?Math.round(ownedCount/total*100):0;
+  $('collectionSub').textContent=ownedCount+' of '+total+' champions owned';
+  $('collectionSummary').innerHTML='<div class="collBigCount">'+ownedCount+' / '+total+' <small>owned</small></div>'+
+    '<div class="collProgress"><div class="collProgressTop"><span>Collection progress</span><span>'+pct+'%</span></div>'+
+    '<div class="collTrack"><div class="collFill" style="width:'+pct+'%"></div></div></div>'+
+    '<div class="collBigCount" style="font-size:19px">'+(total-ownedCount)+' <small>not owned</small></div>';
+
+  document.querySelectorAll('#collectionOwnedSeg button').forEach(b=>b.classList.toggle('sel',b.dataset.owned===collectionState.owned));
+  const sortEl=$('collectionSort');if(sortEl.value!==collectionState.sort)sortEl.value=collectionState.sort;
+  const searchEl=$('collectionSearch');if(searchEl.value!==collectionState.search)searchEl.value=collectionState.search;
+
+  const factionRow=$('collectionFactionRow');
+  let factionHtml='<button type="button" class="collChip'+(collectionState.faction==='all'?' sel':'')+'" data-coll-faction="all" style="--fc:#ffd977"><span class="dot"></span>All Factions <span class="cnt">'+ownedCount+'/'+total+'</span></button>';
+  COLLECTION_FACTIONS.forEach(f=>{
+    const all=POOL.filter(c=>c.faction===f),have=all.filter(collectionOwned).length;
+    factionHtml+='<button type="button" class="collChip'+(collectionState.faction===f?' sel':'')+'" data-coll-faction="'+collectionEsc(f)+'" style="--fc:'+(FACTION_COLORS[f]||'#ffd977')+'"><span class="dot"></span>'+collectionEsc(f)+' <span class="cnt">'+have+'/'+all.length+'</span></button>';
+  });
+  factionRow.innerHTML=factionHtml;
+  factionRow.querySelectorAll('[data-coll-faction]').forEach(b=>b.addEventListener('click',()=>{collectionState.faction=b.dataset.collFaction;renderCollection();}));
+
+  const starRow=$('collectionStarRow');
+  let starHtml='<button type="button" class="collChip'+(collectionState.stars==='all'?' sel':'')+'" data-coll-stars="all"><span class="starsMini">&#9733;</span>All Stars <span class="cnt">'+ownedCount+'/'+total+'</span></button>';
+  [5,4,3,2,1].forEach(n=>{
+    const all=POOL.filter(c=>c.stars===n),have=all.filter(collectionOwned).length;
+    starHtml+='<button type="button" class="collChip'+(String(collectionState.stars)===String(n)?' sel':'')+'" data-coll-stars="'+n+'"><span class="starsMini">'+'&#9733;'.repeat(n)+'</span>'+n+'-Star <span class="cnt">'+have+'/'+all.length+'</span></button>';
+  });
+  starRow.innerHTML=starHtml;
+  starRow.querySelectorAll('[data-coll-stars]').forEach(b=>b.addEventListener('click',()=>{collectionState.stars=b.dataset.collStars;renderCollection();}));
+
+  const list=collectionFiltered();
+  if(!list.some(c=>c.id===collectionState.selectedId))collectionState.selectedId=list.length?list[0].id:null;
+  $('collectionResultLine').textContent='Showing '+list.length+' of '+total+' champions'+
+    (collectionState.faction!=='all'?' · '+collectionState.faction:'')+
+    (collectionState.stars!=='all'?' · '+collectionState.stars+'-Star':'')+
+    (collectionState.owned==='owned'?' · Owned':collectionState.owned==='locked'?' · Not Owned':'');
+  const grid=$('collectionGrid');grid.innerHTML='';
+  if(!list.length){
+    grid.innerHTML='<div class="collEmpty"><b>No champions match</b>Try clearing the search or choosing a different faction, star level, or owned filter.</div>';
+    $('collectionDetail').innerHTML='<div class="detailBody"><p class="detailRole">No champion is selected because the current filters match nobody.</p></div>';
+    return;
+  }
+  list.forEach(c=>{
+    const isOwned=collectionOwned(c),es=isOwned?effStars(c):c.stars,pr=progOf(c);
+    const b=document.createElement('button');
+    b.type='button';
+    b.className='collCard'+(isOwned?' owned':' locked')+(c.id===collectionState.selectedId?' sel':'');
+    b.dataset.collectionId=c.id;
+    b.setAttribute('aria-label',c.name+', '+c.stars+' star '+c.faction+', '+(isOwned?'owned':'not owned'));
+    b.style.borderColor=es===6?'#fff3c4':es===5?'#ffd23e':es===4?'#c77dff':es===3?'#8fd8ff':es===2?'#b8c4ce':'#8a7a63';
+    if(es===6)b.style.boxShadow='0 0 22px rgba(255,243,196,.5)';
+    b.innerHTML='<div class="collArt">'+champArt(c,true)+'<div class="collShade"></div>'+
+      '<span class="collStatus">'+(isOwned?collectionCheckIcon()+'Owned':collectionLockIcon()+'Not Owned')+'</span>'+
+      (isOwned&&(copies[c.id]||1)>1?'<span class="collCopies">x'+copies[c.id]+'</span>':'')+'</div>'+
+      '<div class="collMeta">'+starsRow(es)+'<h4>'+collectionEsc(c.name)+'</h4>'+
+      '<div class="cfac">'+collectionEsc(c.faction)+(c.element?' · '+collectionEsc(c.element):'')+(c.roleName?' · '+collectionEsc(c.roleName):'')+'</div>'+
+      (isOwned?'<div class="ownedLine">Level '+pr.level+(teamIds.includes(c.id)?' · Team Slot '+(teamIds.indexOf(c.id)+1):'')+'</div>'
+              :'<div class="lockedLine">Summon to unlock</div>')+'</div>';
+    b.addEventListener('click',()=>{collectionState.selectedId=c.id;renderCollection();});
+    grid.appendChild(b);
+  });
+  renderCollectionDetail(POOL.find(c=>c.id===collectionState.selectedId));
+}
+function renderCollectionDetail(c){
+  const box=$('collectionDetail');if(!c){box.innerHTML='';return;}
+  const isOwned=collectionOwned(c),es=isOwned?effStars(c):c.stars,pr=progOf(c);
+  const shownLevel=isOwned?pr.level:1;
+  const st=statsAt(c,shownLevel);
+  box.className=isOwned?'':'lockedDetail';
+  const chip=(label,val)=>'<div class="statchip"><span>'+label+'</span><b>'+Number(val).toLocaleString()+'</b></div>';
+  let detail='<div class="detailHero">'+champArt(c,true)+
+    '<button class="fullcardbtn" id="btnCollectionFullCard" aria-label="View full card art for '+collectionEsc(c.name)+'"><svg viewBox="0 0 24 24" fill="none" stroke="#ffd977" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>View Full Card</button>'+
+    '<div class="detailLevel">'+(isOwned?'Lv '+pr.level:'Not Owned')+'</div>'+
+    '<div class="detailShade"><h3>'+collectionEsc(c.name)+'</h3>'+starsRow(es)+
+    '<div class="cfac">'+collectionEsc(c.faction)+(c.element?' · '+collectionEsc(c.element):'')+(c.roleName?' · '+collectionEsc(c.roleName):'')+'</div></div></div>'+
+    '<div class="detailBody"><span class="collDetailStatus'+(isOwned?'':' locked')+'">'+(isOwned?collectionCheckIcon()+'Owned'+((copies[c.id]||1)>1?' · x'+copies[c.id]+' copies':''):collectionLockIcon()+'Not Owned')+'</span>'+
+    '<p class="detailRole" style="margin-top:12px">'+collectionEsc(c.role||'')+'</p>'+
+    '<div class="slotlabel">'+(isOwned?'Current level '+pr.level+' stats':'Level 1 base stats')+'</div>'+
+    '<div class="statgrid">'+chip('Vitality',st.vit)+chip('Strength',st.str)+chip('Magic',st.mag)+chip('Defense',st.def)+
+    chip('Resistance',st.res)+chip('Speed',st.spd)+
+    '<div class="statchip"><span>Crit Rate</span><b>'+st.crit+'%</b></div>'+
+    '<div class="statchip"><span>Crit Damage</span><b>'+st.critDmg+'%</b></div></div>';
+  if(c.combo)detail+='<div class="kitline"><b>Combo:</b> '+collectionEsc(c.combo)+'</div>';
+  if(c.abilitiesText)detail+=c.abilitiesText.map(a=>'<div class="kitline">'+collectionEsc(a)+'</div>').join('');
+  if(c.specialText)detail+='<div class="kitline"><b>Special:</b> '+collectionEsc(c.specialText)+'</div>';
+  if(c.traitText)detail+='<div class="kitline"><b>Trait:</b> '+collectionEsc(c.traitText)+'</div>';
+  if(c.lore)detail+='<div class="kitline lore">'+collectionEsc(c.lore)+'</div>';
+  detail+='<div class="detailBtns">'+(isOwned
+    ?'<button class="teambtn" id="btnCollectionOpenChar">Open in Characters</button>'
+    :'<button class="teambtn" id="btnCollectionSummon">Go to Summon</button>')+'</div></div>';
+  box.innerHTML=detail;
+  $('btnCollectionFullCard').addEventListener('click',()=>openFullCard(c));
+  const openBtn=$('btnCollectionOpenChar');
+  if(openBtn)openBtn.addEventListener('click',()=>{selectedChamp=c;showScreen('scrChars');});
+  const summonBtn=$('btnCollectionSummon');
+  if(summonBtn)summonBtn.addEventListener('click',()=>showScreen('scrSummon'));
+}
+document.querySelectorAll('#collectionOwnedSeg button').forEach(b=>b.addEventListener('click',()=>{collectionState.owned=b.dataset.owned;renderCollection();}));
+$('collectionSearch').addEventListener('input',e=>{collectionState.search=e.target.value;renderCollection();});
+$('collectionSort').addEventListener('change',e=>{collectionState.sort=e.target.value;renderCollection();});
 
 $('btnEndHome').addEventListener('click',()=>{$('endcard').style.display='none';G.running=false;showScreen('scrHome');});
 saveMeta();renderChars();
@@ -6035,7 +6287,7 @@ const guideSearchEl=$('guideSearch');
 if(guideSearchEl)guideSearchEl.addEventListener('input',renderGuide);
 renderGuide();
 
-window.__factions={get G(){return G},startGame,spawnStage,checkStageClear,makeEnemy,playDialogue,finishDialogue,advanceDialogue,get storyProgress(){return storyProgress},normalAttack,ability,special,dodge,switchHero,damageEnemy,showScreen,doSummon,get owned(){return owned},get gems(){return gems},get team(){return teamIds},setTeam(ids){teamIds=ids.slice(0,3);saveMeta();},POOL,HERO_DEFS,rollOne,renderChars,champCard,applyPoison,get copies(){return copies},get progress(){return progress},progOf,effStars,levelCap,statsAt,applyXp,applyAscension,promoteSix,assignSlot,openSacrifice,confirmSacrifice,get sacPicks(){return sacPicks},setSacPick(id,n){sacPicks[id]=n;renderSacGrid();},enemyDmg,spawnMoths,spawnBrood,spawnThralls,spawnHorde,killMinion,damageHero,renderGuide,GUIDE};/*__END__*/
+window.__factions={get G(){return G},startGame,spawnStage,checkStageClear,makeEnemy,playDialogue,finishDialogue,advanceDialogue,get storyProgress(){return storyProgress},normalAttack,ability,special,dodge,switchHero,damageEnemy,showScreen,doSummon,get owned(){return owned},get gems(){return gems},get team(){return teamIds},setTeam(ids){teamIds=ids.slice(0,3);saveMeta();},POOL,HERO_DEFS,rollOne,renderChars,champCard,applyPoison,get copies(){return copies},get progress(){return progress},progOf,effStars,levelCap,statsAt,applyXp,applyAscension,promoteSix,assignSlot,openSacrifice,confirmSacrifice,get sacPicks(){return sacPicks},setSacPick(id,n){sacPicks[id]=n;renderSacGrid();},enemyDmg,spawnMoths,spawnBrood,spawnThralls,spawnHorde,killMinion,damageHero,renderGuide,GUIDE,renderCollection,collectionFiltered,get collectionState(){return collectionState}};/*__END__*/
 </script>
 </body>
 </html>
