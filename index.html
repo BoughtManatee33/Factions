@@ -107,14 +107,6 @@
   #homeMain{position:relative;flex:1;display:grid;grid-template-columns:1.25fr 1fr .85fr;align-items:center;padding:0 calc(34px + env(safe-area-inset-right)) env(safe-area-inset-bottom) calc(34px + env(safe-area-inset-left));gap:10px;z-index:2;min-height:0}
   #gameTitle{font-size:clamp(52px,9vw,104px);margin:0;letter-spacing:10px;line-height:.95;color:#ffe9b0;text-shadow:0 0 34px rgba(255,180,60,.45),0 5px 0 #000}
   #gameTag{margin:10px 0 18px;font-size:15px;letter-spacing:2px;color:#d8c9a3;text-transform:uppercase}
-  .factionbox{background:linear-gradient(160deg,rgba(30,22,52,.9),rgba(12,9,26,.92));border:1px solid rgba(216,178,90,.55);border-left:6px solid var(--banner);border-radius:14px;padding:14px 16px;max-width:420px}
-  .factionbox label{font-size:11px;letter-spacing:2.5px;color:#cbb27a;text-transform:uppercase}
-  #factionName{width:100%;margin:6px 0 10px;padding:9px 12px;font-family:inherit;font-size:20px;color:#fff7e0;background:rgba(0,0,0,.45);border:1px solid rgba(216,178,90,.45);border-radius:9px;outline:none}
-  #factionName:focus{border-color:#ffd977}
-  .swatches{display:flex;gap:9px;align-items:center}
-  .swatch{width:30px;height:30px;border-radius:50%;border:2px solid rgba(255,255,255,.35);cursor:pointer;padding:0}
-  .swatch.sel{border-color:#ffe9b0;box-shadow:0 0 0 2px rgba(255,233,176,.5),0 0 14px rgba(255,220,140,.6)}
-  .swlabel{font-size:11px;letter-spacing:2px;color:#cbb27a;text-transform:uppercase;margin-right:2px}
   #homeHeroes{position:relative;height:100%;min-height:0}
   #homeHeroes img{position:absolute;bottom:2%;height:88%;filter:drop-shadow(0 18px 22px rgba(0,0,0,.75))}
   #homeRoland{left:2%;z-index:1}
@@ -127,6 +119,51 @@
   .menubtn svg{width:30px;height:30px;flex:0 0 30px}
   .menubtn small{display:block;font-size:11px;letter-spacing:1.6px;color:#cbb27a;margin-top:2px}
   .menubtn.primary{background:linear-gradient(160deg,#8a6420,#3d2a0c);border-color:#ffd977}
+
+  /* ---------- title screen rehaul: cinematic legend wall + command dock ---------- */
+  #scrHome{background:#05040a;isolation:isolate}
+  #scrHome:before{z-index:3;background:linear-gradient(90deg,rgba(4,3,10,.88) 0%,rgba(4,3,10,.42) 30%,transparent 50%),linear-gradient(0deg,rgba(3,2,8,.96) 0%,transparent 34%),linear-gradient(180deg,rgba(3,2,8,.72),transparent 28%)}
+  .homeArt{position:absolute;inset:-3%;z-index:0;overflow:hidden;transform:translate3d(calc(var(--px,0)*1px),calc(var(--py,0)*1px),0);transition:transform .35s ease-out}
+  .homeArt figure{position:absolute;inset:0;margin:0;overflow:hidden}
+  .homeArt img{width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block;filter:saturate(1.08) contrast(1.05)}
+  .homeArt .artCassianLeft{right:auto;width:39%;clip-path:polygon(0 0,100% 0,72% 100%,0 100%);opacity:.96}
+  .homeArt .artCassianLeft img{object-position:52% 10%;transform:scale(1.03)}
+  .homeArt .artMorvainCenter{left:24%;right:auto;width:55%;clip-path:polygon(12% 0,88% 0,100% 100%,0 100%);z-index:2;background:radial-gradient(ellipse at 52% 28%,rgba(87,230,217,.34),rgba(10,35,48,.08) 48%,transparent 72%);filter:drop-shadow(0 0 42px rgba(87,230,217,.38))}
+  .homeArt .artMorvainCenter img{object-position:50% 5%;filter:brightness(1.22) saturate(1.16) contrast(1.04);animation:homeDrift 11s ease-in-out infinite alternate}
+  .homeArt .artZeusRight{left:auto;right:0;width:39%;clip-path:polygon(28% 0,100% 0,100% 100%,0 100%);opacity:.96}
+  .homeArt .artZeusRight img{object-position:56% 24%;transform:scale(1.02)}
+  .homeArt:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 52% 36%,rgba(87,230,217,.10) 0%,transparent 34%,rgba(5,4,12,.24) 68%,rgba(5,4,12,.82) 100%),repeating-linear-gradient(112deg,transparent 0 118px,rgba(255,233,176,.035) 118px 120px)}
+  @keyframes homeDrift{from{transform:scale(1.04) translateY(0)}to{transform:scale(1.1) translateY(-1.6%)}}
+  .homeEmbers{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+  .homeEmbers i{position:absolute;bottom:-12px;width:5px;height:5px;border-radius:50%;background:#ffd977;box-shadow:0 0 12px #ffb35c;opacity:0;animation:homeEmber linear infinite}
+  .homeEmbers i:nth-child(1){left:18%;animation-duration:7s}.homeEmbers i:nth-child(2){left:37%;animation-duration:9s;animation-delay:-3s}.homeEmbers i:nth-child(3){left:55%;animation-duration:8s;animation-delay:-5s}.homeEmbers i:nth-child(4){left:72%;animation-duration:10s;animation-delay:-2s}.homeEmbers i:nth-child(5){left:88%;animation-duration:7.5s;animation-delay:-4s}
+  @keyframes homeEmber{0%{transform:translate3d(0,0,0);opacity:0}14%{opacity:.9}100%{transform:translate3d(28px,-92vh,0);opacity:0}}
+  #homeMain{position:relative;flex:1;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;align-items:stretch;padding:calc(24px + env(safe-area-inset-top)) calc(34px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(34px + env(safe-area-inset-left));gap:14px;z-index:4;min-height:0}
+  .homeTop{display:flex;align-items:flex-start;gap:24px}
+  .homeBrand{max-width:650px}
+  .homeKicker{display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:4px;text-transform:uppercase;color:#ffd977;text-shadow:0 2px 10px #000}
+  .homeKicker:before{content:'';width:46px;height:2px;background:linear-gradient(90deg,var(--banner),#ffd977);box-shadow:0 0 14px var(--banner)}
+  #gameTitle{font-size:clamp(58px,7.4vw,104px);margin:2px 0 0 -5px;letter-spacing:12px;line-height:.88;color:#ffe9a8;text-shadow:0 0 34px rgba(255,180,60,.5),0 5px 0 #000}
+  #gameTag{margin:12px 0 0;font-size:15px;letter-spacing:2.6px;color:#f0dfb6;text-transform:uppercase;text-shadow:0 2px 12px #000}
+  .homeResources{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:10px;width:min(350px,34vw)}
+  .homeResources .gembox{margin:0;background:rgba(5,12,24,.72);backdrop-filter:blur(8px)}
+  #sealCoinHome{margin:0;background:linear-gradient(150deg,rgba(92,62,14,.88),rgba(25,16,6,.9));backdrop-filter:blur(8px)}
+  .homeMiddle{position:relative;display:flex;align-items:flex-end;justify-content:center;min-height:0}
+  .homeProgress{display:inline-flex;gap:22px;margin-top:16px;padding:9px 16px;border:1px solid rgba(255,217,119,.34);border-left:5px solid var(--banner);border-radius:4px 14px 14px 4px;background:linear-gradient(145deg,rgba(16,11,34,.72),rgba(7,5,17,.58));backdrop-filter:blur(8px);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#d8c9a3}
+  .homeProgress b{display:block;font-size:19px;color:#fff3c4;letter-spacing:.5px;margin-bottom:2px}
+  .homeLegendCap{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);z-index:2;text-align:center;white-space:nowrap;text-shadow:0 3px 14px #000;padding:9px 22px 10px;border-radius:14px;background:radial-gradient(ellipse at center,rgba(3,10,16,.78),rgba(3,10,16,.38) 62%,transparent 78%)}
+  .homeLegendCap .stars{color:#ffd23e;letter-spacing:5px;font-size:19px;text-shadow:0 0 16px rgba(255,210,62,.85)}
+  .homeLegendCap h2{margin:3px 0 2px;font-size:clamp(25px,3vw,42px);color:#fff7e0;font-weight:normal}
+  .homeLegendCap p{margin:0;font-size:12px;letter-spacing:2.6px;text-transform:uppercase;color:#ffd977}
+  #menuBtns{display:grid;grid-template-columns:1.55fr 1.15fr 1fr 1fr .82fr .82fr;gap:10px;z-index:2;max-height:none;overflow:visible;padding:0}
+  .menubtn{position:relative;overflow:hidden;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:8px;min-height:104px;padding:16px;border-radius:5px 18px 18px 5px;border:1px solid rgba(255,217,119,.48);background:linear-gradient(155deg,rgba(43,30,76,.9),rgba(9,7,22,.94));backdrop-filter:blur(9px);font-size:18px;letter-spacing:2px;box-shadow:0 18px 42px rgba(0,0,0,.62)}
+  .menubtn:before{content:'';position:absolute;inset:auto -30% -70% -30%;height:85%;background:radial-gradient(ellipse,rgba(255,217,119,.2),transparent 68%);opacity:0;transition:opacity .18s}
+  .menubtn:hover{transform:translateY(-5px);border-color:#ffd977}.menubtn:hover:before{opacity:1}
+  .menubtn svg{width:30px;height:30px;flex-basis:30px;position:relative}
+  .menubtn span{position:relative}.menubtn small{font-size:10px;line-height:1.35}
+  .menubtn.primary{background:linear-gradient(145deg,rgba(151,103,25,.96),rgba(55,35,8,.97));border-color:#ffe1a0;box-shadow:0 18px 46px rgba(0,0,0,.66),0 0 28px rgba(255,190,80,.28)}
+  .menubtn.primary svg{width:38px;height:38px;flex-basis:38px}.menubtn.primary{font-size:24px}
+  @media (prefers-reduced-motion:reduce){.homeArt .artMorvainCenter img,.homeEmbers i{animation:none}.homeArt{transition:none}}
   /* story */
   #chapterRow{position:relative;flex:1;display:flex;gap:16px;align-items:stretch;padding:8px calc(24px + env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) calc(24px + env(safe-area-inset-left));min-height:0;overflow-x:auto;overflow-y:hidden;z-index:2;touch-action:pan-x}
   .chapter{flex:0 0 196px;display:flex;flex-direction:column;border-radius:16px;border:1px solid rgba(216,178,90,.5);background:linear-gradient(170deg,rgba(40,28,72,.95),rgba(12,9,26,.97));padding:16px;position:relative;overflow:hidden}
@@ -249,7 +286,6 @@
   @media (max-height:480px){
     .topbar{padding:8px 16px 0}.screentitle{font-size:20px}
     #homeMain{padding:0 22px}#gameTitle{font-size:56px;letter-spacing:7px}#gameTag{font-size:12px;margin:6px 0 10px}
-    .factionbox{padding:10px 13px}#factionName{font-size:17px;padding:7px 10px;margin:4px 0 8px}.swatch{width:25px;height:25px}
     .menubtn{padding:11px 16px;font-size:17px}.menubtn svg{width:24px;height:24px;flex-basis:24px}#menuBtns{gap:9px}
     .chapter{flex-basis:178px;padding:12px}.chapter h3{font-size:18px}.chapter p{font-size:12px}
     #featuredCap .fname{font-size:21px}
@@ -265,7 +301,6 @@
   /* ---------- guide + menu polish ---------- */
   .screen{opacity:0;transition:opacity .22s ease}
   .screen.on{opacity:1}
-  .backbtn,.menubtn,.summonbtn,.chapter .playbtn,.teambtn,.charcell,.swatch,.topbtn{transition:transform .13s ease,border-color .13s ease,box-shadow .13s ease,filter .13s ease}
   .backbtn:hover{border-color:#ffd977;color:#fff7e0;box-shadow:0 0 14px rgba(255,217,119,.25)}
   button:focus-visible,input:focus-visible{outline:2px solid #57e6d9;outline-offset:2px}
   .chapter{transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
@@ -336,9 +371,6 @@
   body.compact #homeMain{grid-template-columns:1.15fr .8fr .95fr;padding:0 calc(18px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(18px + env(safe-area-inset-left));gap:6px}
   body.compact #gameTitle{font-size:clamp(34px,7.2vh,52px);letter-spacing:5px}
   body.compact #gameTag{font-size:11px;letter-spacing:1.4px;margin:5px 0 9px}
-  body.compact .factionbox{padding:9px 12px;max-width:340px}
-  body.compact #factionName{font-size:16px;padding:6px 10px;margin:3px 0 7px}
-  body.compact .swatch{width:24px;height:24px}
   body.compact #homeHeroes img{height:82%;max-width:62%;object-fit:contain}
   body.compact #homeKira{height:74%!important}
   body.compact .herocap{font-size:10px;padding:3px 8px}
@@ -700,6 +732,34 @@
   body.compact .mission{padding:8px 11px}
   body.compact #hint{font-size:12.5px;bottom:calc(10px + env(safe-area-inset-bottom))}
   body.compact #sacGrid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
+
+  /* title rehaul phone/compact */
+  body.compact #homeMain{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;padding:calc(12px + env(safe-area-inset-top)) calc(18px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(18px + env(safe-area-inset-left));gap:8px}
+  body.compact .homeTop{gap:14px}.homeKicker{white-space:nowrap}
+  body.compact .homeKicker{font-size:9px;letter-spacing:2.6px}.homeKicker:before{width:28px}
+  body.compact #gameTitle{font-size:clamp(42px,12vh,62px);letter-spacing:7px}
+  body.compact #gameTag{font-size:10px;letter-spacing:1.7px;margin-top:6px;white-space:nowrap}
+  body.compact .homeResources{width:min(330px,42vw);gap:6px}
+  body.compact #sealCoinHome{padding:6px 10px}body.compact #sealCoinHome small{display:none}
+  body.compact .homeMiddle{align-items:flex-end}
+  body.compact .homeProgress{gap:14px;margin-top:9px;padding:6px 11px;font-size:9px}
+  body.compact .homeProgress b{font-size:15px}
+  body.compact .homeLegendCap{left:66%;padding:4px 14px 6px}body.compact .homeLegendCap .stars{font-size:12px;letter-spacing:3px}
+  body.compact .homeLegendCap h2{font-size:20px}body.compact .homeLegendCap p{font-size:8.5px;letter-spacing:1.8px}
+  body.compact #menuBtns{display:grid;grid-template-columns:1.3fr 1fr 1.12fr 1.12fr .72fr .78fr;gap:7px;overflow:visible;max-height:none;padding:0}
+  body.compact .menubtn{min-height:66px;padding:8px 9px;font-size:10.5px;letter-spacing:.3px;white-space:nowrap;gap:4px;border-radius:4px 13px 13px 4px}
+  body.compact .menubtn svg{width:21px;height:21px;flex-basis:21px}
+  body.compact .menubtn small{font-size:8px;letter-spacing:.5px;white-space:normal}
+  body.compact .menubtn.primary{font-size:17px}body.compact .menubtn.primary svg{width:26px;height:26px;flex-basis:26px}
+  @media (max-width:760px) and (orientation:portrait){
+    #homeMain{padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}
+    .homeTop{flex-direction:column}.homeResources{margin:0;align-items:stretch;width:100%}
+    #gameTitle{font-size:58px;letter-spacing:6px}#gameTag{font-size:11px;line-height:1.6}
+    .homeMiddle{flex-direction:column;align-items:stretch;justify-content:flex-end}
+    #menuBtns{grid-template-columns:1fr 1fr}.menubtn{min-height:78px}
+    .homeArt .artMorvainCenter{left:0;right:0}.homeArt .artCassianLeft,.homeArt .artZeusRight{opacity:.42}
+  }
+.homeProgress>span{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -726,31 +786,36 @@
 
   <!-- ===== menu shell ===== -->
   <div class="screen on" id="scrHome">
+    <div class="homeArt" aria-hidden="true">
+      <figure class="artCassianLeft"><img src="sprites/cassian-card.png" alt=""></figure>
+      <figure class="artMorvainCenter"><img src="sprites/morvain-card.png" alt=""></figure>
+      <figure class="artZeusRight"><img src="sprites/zeus-card.png" alt=""></figure>
+    </div>
+    <div class="homeEmbers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <div id="homeMain">
-      <div>
-        <h1 id="gameTitle">FACTIONS</h1>
-        <div id="gameTag">Build the eleventh faction. Overthrow the ten.</div>
-        <div class="factionbox">
-          <label for="factionName">Your faction</label>
-          <input id="factionName" maxlength="28" value="The Eleventh" autocomplete="off">
-          <div class="swatches"><span class="swlabel">Banner</span></div>
+      <div class="homeTop">
+        <div class="homeBrand">
+          <div class="homeKicker">The eleventh rises</div>
+          <h1 id="gameTitle">FACTIONS</h1>
+          <div id="gameTag">Build the eleventh faction. Overthrow the ten.</div>
+          <div class="homeProgress"><span><b id="homeChapterProgress">Chapter 1</b><span id="homeMissionProgress">0 of 5 missions cleared</span></span><span><b id="homeOwnedProgress">2 / 50</b>Champions owned</span></div>
+        </div>
+        <div class="homeResources">
+          <div class="gembox"><svg viewBox="0 0 24 24" fill="#8fd8ff"><path d="M12 2l7 7-7 13L5 9z" opacity=".9"/><path d="M5 9h14M12 2L8.5 9 12 22 15.5 9z" fill="none" stroke="#dff4ff" stroke-width="1.2"/></svg><span class="gemcount">0</span></div>
+          <button class="sealcoin" id="sealCoinHome" type="button"></button>
         </div>
       </div>
-      <div id="homeHeroes">
-        <img id="homeRoland" src="sprites/roland-idle.png" alt="Roland">
-        <img id="homeKira" src="sprites/kira-idle.png" alt="Kira">
-        <span class="herocap" style="left:16%">Roland</span>
-        <span class="herocap" style="right:10%">Kira</span>
+      <div class="homeMiddle">
+        <div class="homeLegendCap"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><h2>Morvain, the Veil Sovereign</h2><p>Featured legend &middot; Night Veil</p></div>
       </div>
-      <div id="menuBtns">
+      <nav id="menuBtns" aria-label="Main menu">
         <button class="menubtn primary" data-go="scrStory"><svg viewBox="0 0 24 24" fill="none" stroke="#ffd977" stroke-width="1.8"><path d="M4 20V6a2 2 0 0 1 2-2h13v14H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 1 2-2h13"/></svg><span>Story<small>Chapter 1 · Riders at the Gate</small></span></button>
         <button class="menubtn" data-go="scrSummon"><svg viewBox="0 0 24 24" fill="none" stroke="#e9b8ff" stroke-width="1.8"><circle cx="12" cy="12" r="8.5" stroke-dasharray="3 2.4"/><path d="M12 5l1.8 4.6L18.5 11l-4.7 1.4L12 17l-1.8-4.6L5.5 11l4.7-1.4z" fill="#e9b8ff" stroke="none"/></svg><span>Summon<small>Draw champions for your faction</small></span></button>
-        <button class="menubtn" data-go="scrPvp"><svg viewBox="0 0 24 24" fill="none" stroke="#ffb3c8" stroke-width="1.8"><path d="M5 3l11 11M19 3L8 14"/><path d="M4 15l5 5M20 15l-5 5"/><circle cx="4.5" cy="19.5" r="1.6"/><circle cx="19.5" cy="19.5" r="1.6"/></svg><span>PvP<small>Faction war raids</small></span></button>
-        <button class="menubtn" data-go="scrGuide"><svg viewBox="0 0 24 24" fill="none" stroke="#57e6d9" stroke-width="1.8"><path d="M12 6c-1.6-1.4-3.8-2-6.5-2v14c2.7 0 4.9.6 6.5 2 1.6-1.4 3.8-2 6.5-2V4c-2.7 0-4.9.6-6.5 2z"/><path d="M12 6v14"/></svg><span>Guide<small>Stats, elements, statuses, modes</small></span></button>
         <button class="menubtn" data-go="scrChars"><svg viewBox="0 0 24 24" fill="none" stroke="#8fd8ff" stroke-width="1.8"><circle cx="9" cy="8" r="3.4"/><path d="M3.5 20c.6-3.4 2.8-5 5.5-5s4.9 1.6 5.5 5"/><circle cx="17" cy="9.5" r="2.6"/><path d="M16 15.2c2.4.2 4 1.7 4.5 4.3"/></svg><span>Characters<small>Your roster</small></span></button>
         <button class="menubtn" data-go="scrCollection"><svg viewBox="0 0 24 24" fill="none" stroke="#ffd977" stroke-width="1.8" stroke-linejoin="round"><path d="M8 4h11v15H8z" fill="rgba(255,217,119,.14)"/><path d="M5 7v13h11"/><path d="M11 8l1.1 2.3L14.6 11l-2.5.7L11 14l-1.1-2.3L7.4 11l2.5-.7z" fill="#ffd977" stroke="none"/></svg><span>Collection<small>Every champion and card</small></span></button>
-        <button class="sealcoin" id="sealCoinHome" type="button"></button>
-      </div>
+        <button class="menubtn" data-go="scrPvp"><svg viewBox="0 0 24 24" fill="none" stroke="#ffb3c8" stroke-width="1.8"><path d="M5 3l11 11M19 3L8 14"/><path d="M4 15l5 5M20 15l-5 5"/><circle cx="4.5" cy="19.5" r="1.6"/><circle cx="19.5" cy="19.5" r="1.6"/></svg><span>PvP<small>Faction war raids</small></span></button>
+        <button class="menubtn" data-go="scrGuide"><svg viewBox="0 0 24 24" fill="none" stroke="#57e6d9" stroke-width="1.8"><path d="M12 6c-1.6-1.4-3.8-2-6.5-2v14c2.7 0 4.9.6 6.5 2 1.6-1.4 3.8-2 6.5-2V4c-2.7 0-4.9.6-6.5 2z"/><path d="M12 6v14"/></svg><span>Guide<small>Stats, elements, statuses, modes</small></span></button>
+      </nav>
     </div>
   </div>
 
@@ -5866,7 +5931,8 @@ window.__progReady=true;
 function saveMeta(){store.set('sealCoin',sealCoin);store.set('gems',gems);store.set('owned',owned);store.set('team',teamIds);store.set('copies',copies);store.set('progress',progress);store.set('story',storyProgress);
  const tn=document.querySelector('.teamnote');if(tn)tn.textContent='Team: '+teamIds.map(id=>{const c=POOL.find(x=>x.id===id);return c?c.name:id;}).join(' + ');
  document.querySelectorAll('.gemcount').forEach(el=>el.textContent=gems.toLocaleString());
- if(typeof renderSealCoin==='function')renderSealCoin();}
+ if(typeof renderSealCoin==='function')
+renderSealCoin();}
 function champArt(c,useCard){
  if(useCard&&c.card)return '<img class="cardart" src="sprites/'+c.card+'-card.png" alt="'+c.name+' card art">';
  if(c.sprite)return '<img src="sprites/'+c.sprite+'-idle.png" alt="'+c.name+'">';
@@ -5876,7 +5942,13 @@ function champArt(c,useCard){
 function starsRow(n){return '<div class="starrow">'+'&#9733;'.repeat(n)+'</div>';}
 function champCard(c){const es=effStars(c);return '<div class="champcard r'+Math.min(5,es)+'"><div class="art">'+champArt(c,true)+'</div>'+starsRow(es)+
  '<h3>'+c.name+'</h3><div class="cfac">'+c.faction+'</div></div>';}
-function showScreen(id){
+/* title screen live progress + subtle parallax */
+function renderHomeProgress(){const cleared=[1,2,3,4,5].filter(n=>storyProgress&&storyProgress.cleared&&storyProgress.cleared['ch1m'+n]).length;const mp=$('homeMissionProgress'),op=$('homeOwnedProgress');if(mp)mp.textContent=cleared+' of 5 missions cleared';if(op)op.textContent=(Array.isArray(owned)?owned.length:Object.keys(owned||{}).length)+' / 50';}
+const homeScreen=$('scrHome');
+if(homeScreen){homeScreen.addEventListener('pointermove',e=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const r=homeScreen.getBoundingClientRect();homeScreen.style.setProperty('--px',(((e.clientX-r.left)/r.width)-.5)*-12);homeScreen.style.setProperty('--py',(((e.clientY-r.top)/r.height)-.5)*-8);});homeScreen.addEventListener('pointerleave',()=>{homeScreen.style.setProperty('--px',0);homeScreen.style.setProperty('--py',0);});}
+renderHomeProgress();
+renderHomeProgress();
+function showScreen(id){if(id==='scrHome'&&typeof renderHomeProgress==='function')renderHomeProgress();
  document.querySelectorAll('.screen').forEach(el=>el.classList.toggle('on',el.id===id));
  if(id==='scrChars')renderChars();
  if(id==='scrCollection')renderCollection();
@@ -5885,20 +5957,10 @@ function showScreen(id){
  saveMeta();
 }
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{audio();showScreen(b.dataset.go);}));
-/* faction name + banner */
-const BANNERS=['#7b2fbf','#d8a94e','#2ec4b6','#ff5c7a','#8fa3bf','#9be15d'];
-const nameInput=$('factionName');
-nameInput.value=store.get('factionName','The Eleventh');
-let banner=store.get('banner',BANNERS[0]);
-function applyBanner(){document.documentElement.style.setProperty('--banner',banner);
- document.querySelectorAll('.swatch').forEach(sw=>sw.classList.toggle('sel',sw.dataset.c===banner));
- $('storySub').textContent=nameInput.value+' rises';}
-nameInput.addEventListener('input',()=>{store.set('factionName',nameInput.value||'The Eleventh');applyBanner();});
-const swWrap=document.querySelector('.swatches');
-BANNERS.forEach(c=>{const b=document.createElement('button');b.className='swatch';b.dataset.c=c;b.style.background=c;
- b.setAttribute('aria-label','Banner color '+c);
- b.addEventListener('click',()=>{banner=c;store.set('banner',c);applyBanner();});swWrap.appendChild(b);});
-applyBanner();
+/* fixed banner color for the eleventh faction (no naming/color picker) */
+const banner='#7b2fbf';
+document.documentElement.style.setProperty('--banner',banner);
+$('storySub').textContent='The eleventh rises';
 /* story chapters + Chapter 1 mission select */
 const MISSION_REWARDS={1:{gems:300,xp:140,rgems:50,rxp:40},2:{gems:350,xp:180,rgems:60,rxp:50},3:{gems:400,xp:220,rgems:70,rxp:60},4:{gems:450,xp:260,rgems:80,rxp:70},5:{gems:550,xp:320,rgems:90,rxp:80}};
 let openChapterN=1;
@@ -6207,7 +6269,7 @@ function renderChars(){
  const grid=$('charGrid');grid.innerHTML='';
  const champs=owned.map(id=>POOL.find(c=>c.id===id)).filter(Boolean)
   .sort((a,b)=>effStars(b)-effStars(a)||a.name.localeCompare(b.name));
- $('charSub').textContent=nameInput.value+' roster — '+champs.length+' champions · Team: '+teamIds.map(id=>{const c=POOL.find(x=>x.id===id);return c?c.name:id;}).join(' + ');
+ $('charSub').textContent='Your roster — '+champs.length+' champions · Team: '+teamIds.map(id=>{const c=POOL.find(x=>x.id===id);return c?c.name:id;}).join(' + ');
  if(!selectedChamp||!champs.includes(selectedChamp))selectedChamp=champs[0];
  champs.forEach(c=>{
   const es=effStars(c),pr=progOf(c),slot=teamIds.indexOf(c.id);
@@ -6572,7 +6634,7 @@ const GUIDE=[
  {id:'modes',tab:'Modes',icon:'map',title:'Modes',lede:'You are building an eleventh faction to overthrow the ten factions that rule the world unjustly. Each mode is a different way that war is fought.',
   body:()=>'<div class="ggrid">'+
    gcard('book','#ffd977','Story Chapters','Campaign missions across the world map. Factions are spread across regions, so chapters revisit the same faction in different places. Chapters 1, 8, and 13 can all be Demon Spawn territory in different regions. Beating a chapter never means you are done with that faction.')+
-   gcard('flag','#57e6d9','Your Faction','You start with nothing: no faction, no land, no name. You name your faction and pick its banner. Roland and Kira are your first two champions, and your stronghold grows as you free territory.')+
+   gcard('flag','#57e6d9','Your Faction','You start with nothing: no faction and no land. Roland and Kira are your first two champions, and your stronghold grows as you free territory.')+
    gcard('chain','#c77dff','Sealing Mode','Siege warfare against your stronghold. Stage by stage, the defenses seal your factions, so sealed champions cannot be used. It forces you to build a deep roster instead of leaning on one team.')+
    gcard('swords','#ffb3c8','Faction War (PvP)','Asynchronous raids, never real-time. Your warband attacks a rival faction\u2019s stronghold while they are offline, and theirs can raid yours. Build a defense team that fights well without you.')+
    gcard('map','#9be15d','The Ten Factions','Celestials, Orcs, the Oathbound, Demon Spawn, Devils, the Night Veil, Gravebound, Thorn Court, Stoneforged, and Wyrmblood. Each rules unjustly in its own way, and each has champions from 1-Star filler to legendary 5-Stars.')+
