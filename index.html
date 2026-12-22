@@ -760,6 +760,45 @@
     .homeArt .artMorvainCenter{left:0;right:0}.homeArt .artCassianLeft,.homeArt .artZeusRight{opacity:.42}
   }
 .homeProgress>span{white-space:nowrap}
+  /* ---------- title phone fix: container-relative, cannot overflow ---------- */
+  #scrHome{container-type:size}
+  body.compact #scrHome:before{background:linear-gradient(180deg,rgba(3,2,8,.55),transparent 26%),linear-gradient(0deg,rgba(3,2,8,.78),transparent 30%)}
+  body.compact .homeArt{inset:0}
+  body.compact .homeArt figure{clip-path:none!important;opacity:1!important}
+  body.compact .homeArt .artCassianLeft{left:0;right:auto;width:34%}
+  body.compact .homeArt .artCassianLeft img{object-position:50% 0%;transform:none;filter:brightness(1.12) saturate(1.1)}
+  body.compact .homeArt .artMorvainCenter{left:33%;right:auto;width:34%;filter:none}
+  body.compact .homeArt .artMorvainCenter img{object-position:50% 0%;filter:brightness(1.28) saturate(1.18)}
+  body.compact .homeArt .artZeusRight{left:auto;right:0;width:34%}
+  body.compact .homeArt .artZeusRight img{object-position:52% 4%;transform:none;filter:brightness(1.1) saturate(1.1)}
+  body.compact .homeArt:after{background:linear-gradient(90deg,transparent 32.8%,rgba(255,217,119,.35) 33.2%,transparent 33.6%,transparent 66.4%,rgba(255,217,119,.35) 66.8%,transparent 67.2%),linear-gradient(180deg,rgba(3,2,8,.34),transparent 30%,transparent 62%,rgba(3,2,8,.72))}
+  body.compact #homeMain{width:100%;max-width:100%;min-width:0;padding:calc(8px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));gap:4px}
+  body.compact .homeTop{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start;min-width:0}
+  body.compact .homeBrand{min-width:0;max-width:100%}
+  body.compact .homeKicker{font-size:8px;letter-spacing:2.4px;gap:8px}
+  body.compact .homeKicker:before{width:22px;flex:0 0 22px}
+  body.compact #gameTitle{font-size:min(46px,7.2cqw);letter-spacing:.14em;margin:0;white-space:nowrap}
+  body.compact #gameTag{font-size:min(10px,1.7cqw);letter-spacing:.14em;margin-top:3px;white-space:normal;line-height:1.35;max-width:44cqw}
+  body.compact .homeProgress{gap:12px;margin-top:6px;padding:5px 10px;font-size:8px;letter-spacing:.08em;max-width:100%}
+  body.compact .homeProgress b{font-size:13px}
+  body.compact .homeResources{width:min(218px,30cqw);min-width:0;gap:5px}
+  body.compact .homeResources .gembox{padding:4px 12px;font-size:13px;align-self:flex-end}
+  body.compact #sealCoinHome{padding:5px 9px;gap:7px;min-width:0}
+  body.compact #sealCoinHome svg{width:28px;height:28px;flex-basis:28px}
+  body.compact #sealCoinHome b{font-size:11px;letter-spacing:.06em;white-space:nowrap}
+  body.compact #sealCoinHome .coinstate{font-size:8.5px;padding:4px 7px;white-space:nowrap}
+  body.compact .homeLegendCap{left:50%;bottom:0;padding:3px 14px 4px;max-width:92%}
+  body.compact .homeLegendCap .stars{font-size:11px;letter-spacing:3px}
+  body.compact .homeLegendCap h2{font-size:min(19px,3.4cqw);white-space:nowrap}
+  body.compact .homeLegendCap p{font-size:8px;letter-spacing:.22em}
+  body.compact #menuBtns{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;width:100%;min-width:0}
+  body.compact .menubtn{min-width:0;min-height:56px;padding:7px 8px;font-size:min(12px,2cqw);letter-spacing:.04em;white-space:normal;overflow:hidden}
+  body.compact .menubtn span{min-width:0;overflow-wrap:break-word}
+  body.compact .menubtn small{display:none}
+  body.compact .menubtn.primary{font-size:min(16px,2.8cqw)}
+  body.compact .menubtn.primary small{display:block;font-size:7.5px;letter-spacing:.04em}
+  body.compact .menubtn svg{width:18px;height:18px;flex-basis:18px}
+  body.compact .menubtn.primary svg{width:22px;height:22px;flex-basis:22px}
 </style>
 </head>
 <body>
